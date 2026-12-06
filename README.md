@@ -1,2 +1,201 @@
-# RP-AICE-Community-Books
-A free, cross-platform library of lorebooks, scripts and playbooks for AI roleplay, featuring reusable gameplay mechanics, simulation systems and narrative tools.
+# RP-AICE Community Books
+
+A free, cross-platform library of reusable lorebooks, scripts and playbooks for AI roleplay, interactive fiction and chat-based games.
+
+**Creator:** Myrakiel · **Status:** Alpha releases, community collection · **Language:** English
+
+This repository is the public home of the generic community books developed with RP-AICE Suite. It contains the books themselves, in their native target formats, rather than a collection of pre-made bots or a single mandatory roleplay engine. You can use one book on its own or select complementary books for your own character, world or game. No personal character cards, personas, setting-specific private canon, conversations, source archives or QA archives are included.
+
+## What the library does
+
+RP-AICE Community Books provide reusable knowledge and operational guidance for the model. A lorebook provides relevant facts, concepts, rules and scene guidance. A script or playbook can calculate or maintain a narrowly defined mechanical state **where the platform supports its actual execution**. The books do not replace the language model, bypass its limits or turn every conversation into a rigid computer game.
+
+Ordinary free-form roleplay remains the default. Numerical tools, director commands, debug reports, structured inputs and status displays are optional. A user should be able to describe an action naturally and have the AI respond to the story, without learning a command language. The model should never invent the player's choices, dialogue, thoughts or decisions.
+
+## Available community packs
+
+Each directory contains the latest approved native files for that pack. Component versions can differ because a lorebook or script that has not changed retains its own version. The version range below reflects the delivered files, not a requirement to install several revisions of one component. The entry counts refer to the current JanitorAI lore projection, excluding executable entries.
+
+| Pack | Version(s) | Lore entries | Purpose |
+| --- | --- | ---: | --- |
+| [Combat](books/Combat/) | 0.2.0–0.2.2-alpha | 32 | Encounters, positioning, tactics, attacks, opposition and consequences |
+| [Monster Tamer](books/Monster%20Tamer/) | 0.2.0–0.2.5-alpha | 43 | Creature bonds, training, care, teams, evolution and encounters |
+| [Roguelike](books/Roguelike/) | 0.2.0–0.2.2-alpha | 66 | Dungeon exploration, authored maps, procedural expeditions and run continuity |
+| [Dating Sim](books/Dating%20Sim/) | 0.2.0–0.2.3-alpha | 68 | Directional relationships, schedules, routes, commitments and boundaries |
+| [Gameplay Mechanics](books/Gameplay%20Mechanics/) | 0.11.0-alpha | 70 | General game rules, resolution, resources, progression, time and competitions |
+| [Physical Dynamics](books/Physical%20Dynamics/) | 0.4.2-alpha | 45 | Motion, material interaction, physical constraints and concurrent abilities/devices |
+| [Living Species](books/Living%20Species/) | 0.4.3–0.4.4-alpha | 135 | Species, morphology, fauna, flora and anatomy reference estimates |
+| [Power Atlas](books/Power%20Atlas/) | 0.4.0-alpha | 57 | Fictional capabilities, permissions, costs, limits and interactions |
+| [Scale Dynamics](books/Scale%20Dynamics/) | 0.18.0–0.18.11-alpha | 240 | Size, ratios, geometry, access, loads and scale-dependent consequences |
+| [Universal Comfort](books/Universal%20Comfort/) | 0.3.1-alpha | 35 | Participant-specific comfort and presentation without rewriting reality |
+| [Living Worlds](books/Living%20Worlds/) | 0.3.3–0.3.5-alpha | 68 | Coherent worlds, institutions, infrastructure, causality and autonomous activity |
+| [Living Roleplay](books/Living%20Roleplay/) | 0.3.3-alpha | 53 | Narrative structure, character initiative, relationships, voice and language |
+
+The initial public collection contains twelve packs and eighty native files. The Living Species public edition excludes private setting-specific material while keeping the remaining community entries and compatible calculations. The historical comprehensive species corpus has not been fully recovered; the current reference is not an exhaustive catalogue of all possible species.
+
+**In development, not included in this release:** Memory & Context, Companion Care, and Vorebook Encyclopedia. These will be added only after their community versions have completed the release review.
+
+## Quick start
+
+1. Decide what your scenario actually needs. For a character-driven fantasy adventure, Living Roleplay plus Living Worlds may be sufficient. Add Combat for tactical scenes, Scale Dynamics if physical scale matters, or a more specialized game pack if its mechanics are central.
+2. Open the corresponding pack directory and download the file for your platform. On GitHub, open the individual file and use its raw download option. Preserve the extension and the full file contents.
+3. Import the native lorebook into your platform's lorebook/world-info feature. Attach or enable it for the intended character, world or chat as the platform allows. Merely importing a library file does not necessarily attach it to a conversation.
+4. If you specifically want deterministic mechanical tools, add the matching script or playbook according to the platform instructions below. Do not install multiple implementations of the same state owner or import two versions of the same lorebook.
+5. Establish your own canon: characters, world rules, initial circumstances, permissions, applicable physical or game model, and any numerical parameters. The generic library does not establish those facts for you.
+6. Start a private test conversation. Check that normal narration works before testing optional commands. Test a valid action, a rejected or ambiguous action, a replay/retry, and any required persistence after reload. If a capability is unavailable, use narrative continuity and the confirmed story state instead.
+
+## Platform installation
+
+The same concept is projected into the target's native format. Do not import a file intended for one platform into another simply because both use JSON.
+
+### JanitorAI
+
+- Use the file ending in `JanitorAI Lorebook.json` in the native lorebook importer and associate the resulting book with the intended bot or chat.
+- Where a pack includes `JanitorAI.js`, install its full JavaScript source in the platform's supported script environment, following the host's script attachment and activation rules. The file is not a character card and must not be pasted as ordinary personality prose.
+- Keep the lorebook enabled for narrative guidance. Install only the matching executable implementation for a mechanic; do not combine it with an older owner of the same values.
+- Scripts depend on the host's available context and event surfaces. A local JavaScript test does not prove that custom chat state persists on the hosted platform or that every host version accepts the same message shape. Test this in a private bot before relying on an exact numerical checkpoint.
+
+### Saucepan
+
+- Import the `Saucepan Lorebook.json` into the lorebook feature and attach it to the relevant companion or world.
+- If the pack contains `Saucepan Playbook.json`, import that separately as a playbook and associate it with the relevant experience. The playbook's user instructions describe its optional request fields, outputs, scope and accepted event formats. Keep the matching lorebook attached separately unless the native import explicitly establishes that association.
+- Lorebook retrieval and playbook logic are different: the lorebook supports narration; the playbook's native variables and Lua logic provide the optional calculations or compact state. Avoid another playbook owning the same resource or checkpoint.
+- Use the declared request and report fields, or the supported exact chat request where documented. Do not assume an arbitrary state field, custom API, unlimited variable length, or persistent cross-playbook access exists.
+
+### vFlip
+
+- Import `vFlip Lorebook.json` or `vFlip Lorebook and Script.json` into vFlip's lorebook feature. The latter already includes the corresponding script entry: do not install it a second time.
+- Associate the imported book with the relevant character/world/chat using the host's available settings. Keep the import's activation and recursion safeguards unless you have a deliberate reason to change them.
+- Use ordinary RP by default. When a supported optional numeric mode is selected, the script can return its narrowly scoped result through the host's native execution surface. Confirm whether the imported entry is enabled and whether state retention works in your client.
+
+### SillyTavern
+
+- Import `SillyTavern World Info.json` through World Info, then select the resulting world-info book for your intended character or chat.
+- These files contain the semantic lore and activation keys, not a SillyTavern extension. They can support narrative mechanics and reasoning, but they do not execute the JanitorAI, vFlip or Saucepan script automatically.
+- Configure retrieval depth, context budget and response reserve for the model you actually use. Do not assume every entry should activate every turn.
+
+### AICharacterCards
+
+- Import `AICharacterCards.json` using the compatible lorebook/world-info import feature. These are lorebook resources, not full character cards.
+- Attach the imported book as appropriate to the target experience. Use the semantic rules and relevant facts in normal conversation.
+- No separate signed Rin Chat extension is distributed here. Native execution support and extensions are separate from the lorebook projection.
+
+### Other online or local LLMs
+
+You can also use the community books as reference material with a compatible online chat model or a locally hosted language model. You do not need RP-AICE Suite itself to read the exported text.
+
+- Select the relevant lorebook entries rather than sending all eighty files to the model. JSON metadata describes platform retrieval; it is not itself a useful story instruction.
+- In the JanitorAI projection, the entry's `content` is the primary instruction text. In Saucepan, use the relevant `content` entries' `text`; in World Info use the relevant entry `content`. Preserve the title, limitations, relevant canon and activation context.
+- Place the selected rules in the instruction/context or knowledge surface of your chosen frontend. Supply the actual character/world definition separately.
+- A plain LLM chat cannot execute a host-specific JS or Lua file just because the file was pasted into the prompt. Run code only in an explicitly compatible runtime. Where execution or memory is absent, use narrative rules and manually confirmed results; never invent persistence, a hidden ledger or a successful restore.
+- Direct native imports for other platforms, manual field-transfer bundles and separate signed extensions are not part of this release. Additional verified integrations may be added later.
+
+## How each pack works
+
+### Combat
+
+Provides qualitative encounter narration, combatant identity, objectives, positions, threats, techniques, morale, group and environmental interactions, and aftermath. The creator establishes the ruleset and actual capabilities. An attempt is not automatically a successful hit; a lost fight is not erased by changing scenes.
+
+The optional compact numeric mode handles declared HP, action points, defense, explicit rolls, damage and sequenced events. An alternative director journal keeps bounded, already confirmed tactical facts. Select one owner, not both. Example read-only request: `!cb odds 20 12 3`. Optional setup: `!cb start a,10,3,5;b,10,3,5`. For attacks and end-turn events, follow the exact `!cb a,...` and `!cb e,...` contracts in the native instructions. Use `!cb status` for a selected numeric encounter. Never invent rolls, costs or an outcome.
+
+### Monster Tamer
+
+For creature-centered play: individual needs, communication, habitat, care, training, skill development, evolution, recruitment, active/reserve placement and the relationship between trainer and companion. The generic book is species- and setting-neutral. It does not create a creature, invent its biology or treat a sapient companion as property.
+
+The optional compact care regimen supports a deliberately selected small team, declared supplies, energy and one authored numerical skill per creature. It is not a full creature database. `!mt2 1 start 2 10` is an example of selecting an active capacity of two and ten care units in a fresh test. The complete registration and confirmed-event syntax is provided in the pack's instructions. The historical compact mode and qualitative director journal are alternatives, not additional owners. Preserve all facts that do not fit the compact state in the story.
+
+### Roguelike
+
+For persistent, run-local or hybrid dungeons. Tracks spatial connectivity, accessible exits, local hazards, clues, puzzles, resource use, encounters, bosses, extraction, discoveries and consequences without forcing a fixed narrative route.
+
+The optional seeded calculator creates a reproducible connected topology of six to sixteen rooms, using a declared seed and supply quantity. For a new deliberately selected expedition, `!rg2 start 1 42 8 10` requests an eight-room run with seed 42 and ten supplies. It does not decide the fiction, combat outcome or puzzle solution. Later moves and actions are confirmed and sequenced; `!rg2 status` reads the current checkpoint. An authored-map mode and qualitative director journal are separate alternatives. Do not reveal undiscovered routes or boss details prematurely.
+
+### Dating Sim
+
+Models independent directional relationships, routines, motives, availability, boundaries, promises, appointments, route changes and consequences. Attraction, trust, respect and commitment are separate; no score establishes consent or guarantees a particular ending. Friendship, solitude and non-romantic routes remain valid.
+
+A deliberately selected optional calendar can model a small cast, time slots, availability, boundaries, planned versus completed appointments and explicit relationship deltas. Example initial setup in a fresh test: `!ds2 1 start 4`. Other commands require the declared actor, accepted sequence and confirmed inputs. Time passage alone does not grant relationship progress. The legacy calendar and director journal must not run as competing owners. Use the story for complete histories and qualitative nuance.
+
+### Gameplay Mechanics
+
+General rules for uncertain actions, dice, modifiers, thresholds, conditions, progression, routes, time, resources, competition and qualification. Useful when a game requires numerical support without imposing a particular licensed ruleset. It can coexist with specialized packs as a read-only reference, provided only one component owns each actual game transaction.
+
+Example natural requests: “I rolled 17 on d20 with modifier 3 against DC 15.” or “Calculate level: 120 XP, thresholds 0,50,100,200.” Optional `!gameplay DOMAIN|PAYLOAD` supports the documented domains; expert replay checks operate on supplied events and do not commit them. The tool does not award XP, roll dice or change a scene by implication.
+
+### Physical Dynamics
+
+Covers motion, load, materials, physical constraints, devices, resources, readiness, reservations and concurrent fictional abilities. Uses the declared physics and world rules; does not replace a real engineering, chemical or medical solver.
+
+Example read-only request: `!physical-plan weight|10|9.81|confirmed` (declared mass and acceleration). The optional `!pd2` registry can track defined pools, sites, abilities, materials and reservations with accepted sequence numbers. Register real in-fiction values first. Use its documented status/check operations for inspection. It rejects over-capacity or malformed writes instead of silently evicting records. A portable compact registry is not the whole scene or an unlimited store.
+
+### Living Species
+
+Reference for humans, animal-derived people, near-human and fantasy lineages, science-fiction morphology, composite bodies, natural fauna, flora, anatomy and biological continuity. Apply only the relevant body plan and explicit species exceptions. Current individual canon takes precedence; do not infer every trait from a species label or a statistical reference.
+
+The optional measurement calculator estimates a specifically requested dimension using a matching known profile, axis and reference. Example: `!species-measure red-fox|natural|tail-length|head-body-length|60|cm|~|confirmed`. A supplied individual measurement overrides an estimate; unsupported dimensions remain unknown. It never writes a new body state. Named community creator species are treated as distinct identities and source-gated where appropriate. Their owners' official rules still apply.
+
+### Power Atlas
+
+Organizes established fictional capabilities by existence, permission, scope, range, active form, access, costs, limitations, persistence and counterplay. A retrieved ability entry is not proof that a character possesses it. Temporary grants, suppression and simultaneous effects depend on established world rules.
+
+The optional `!power-check` evaluator is read-only. Example supplied fictional test: `!power-check attempt|demo:mage:light:base|demo:mage:light:base|yyyyyyyy|confirmed`. A passing result means only that the supplied conditions are satisfied; it does not activate the ability, spend resources, perform an attack or create consent. See the native instructions for the temporary-access and overlap packet schemas.
+
+### Scale Dynamics
+
+Deals with absolute dimensions, pairwise ratios, reference axes, units, proportional anatomy, reach, spatial access, environmental constraints, mass assumptions and scale-dependent mechanics. A size ratio is not an actual change in body size and does not determine material strength or mass without the proper model.
+
+The optional geometry calculator operates on supplied values. A natural query such as “Compare heights: 175 cm vs 20 m” or the compact example `!scale-plan common|ratio|1|10|height|false` requests a read-only comparison. The supported profiles and operations are documented in the native pack. Do not invent missing dimensions or assume all characters scale geometrically.
+
+### Universal Comfort
+
+Controls how a scene is presented: participant-specific preferences, narrative intensity, sensory or emotional focus, public/private rendering and correction of unwanted presentation. It is not a reality rewrite, automatic relationship change or override of established physical systems. Set preferences explicitly in the intended scope. A participant may request less graphic or more concise narration without silently erasing an established consequence. This pack is lore-only.
+
+### Living Worlds
+
+Supports world causality, institutions, geography, technology, infrastructure, scarcity, trade, public knowledge, independent actors, local evidence and consequences. Define the actual setting separately. The book makes the world's systems matter during play without requiring continuous detailed simulation.
+
+The optional service-dependency calculation evaluates declared mandatory dependencies, for example `!world-dependencies mill:down:-|bakery:up:mill`. The bakery's effective availability depends on the mill. The result is a derived assessment, not an automatic event or a persistent city simulation. Unknown or circular dependencies require resolution rather than fabricated facts.
+
+### Living Roleplay
+
+Supports emergent narrative structure: actor motives, scene questions, pressure without predestination, meaningful objects, open threads, genre attention, dialogue, emotion, relationships, ensemble scenes, pacing, transitions, viewpoint, narrative layers and language profiles. Its genre guidance shapes attention and payoff rather than forcing the player along a route.
+
+Language selection is scoped to the intended speaker and channel. Lock, training and mixed modes, reader translation, canonical vocabulary, register and uncertain terms are separate choices. Establish any essential language constraint in the persistent character/scenario setup rather than depending on a keyword alone. A reader-facing translation does not grant an in-world listener comprehension. This pack is lore-only and does not claim to enforce a deterministic language filter.
+
+## Combining packs without conflicts
+
+Choose the smallest set that matches your own fiction. These books are reusable community resources, not a mandatory stack.
+
+| Example experience | Suggested composition |
+| --- | --- |
+| Character-driven story | Living Roleplay + Living Worlds |
+| Tactical fantasy adventure | Living Roleplay + Combat; Gameplay Mechanics for relevant checks |
+| Creature expedition | Monster Tamer + Living Species; Roguelike for exploration |
+| Relationship-focused story | Dating Sim + Living Roleplay; Universal Comfort if presentation preferences matter |
+| Giant or miniature setting | Scale Dynamics + Living Species + relevant Physical Dynamics |
+| Magic or science-fiction powers | Power Atlas + Physical Dynamics + Living Worlds |
+
+Keep canon and actual mutable game state separate. The character owns identity and personal preferences; the world owns its setting facts; lorebooks supply relevant reference material; the selected mechanical owner resolves its own confirmed events. A separate read-only calculator may explain a result but must not apply it again. In particular, do not double-charge stamina, money, health, time or training progress through competing scripts.
+
+Use native context limits and measured usage where possible. Retrieve relevant entries; avoid injecting the entire library or repeated full summaries. Do not turn a token budget, checksum, summary, marker or compact checkpoint into a claim of unlimited memory.
+
+## Compatibility, testing and limitations
+
+- These are finalized **alpha-cycle** exports, not a guarantee of stable behavior on every current hosted model and runtime. Native structures, local simulations and component tests have been checked during development; actual platform import, generation quality and persistence must be tested with your chosen configuration.
+- Runtime coverage differs by platform. The JS/Lua executables are built for their designated host, not interchangeable universal APIs. Read-only calculators and stateful modes have different contracts.
+- Treat a rejected, interrupted, regenerated or speculative action as uncommitted. Do not advance an event counter on failure. Only restore an explicitly verified compatible checkpoint to an appropriate owner; a compact checkpoint is not a complete conversation archive.
+- Do not place real personal information, credentials, private plot secrets or unrelated chat logs in script requests or player-visible reports. A hidden status field or encoded string is not a security boundary.
+- The model remains responsible for coherent narration. It must not pretend that a calculation, memory write or state update occurred when the runtime did not verify it.
+- Follow the target platform's current content and usage rules. No book overrides those rules or model capabilities.
+
+## Updates and feedback
+
+New public releases replace superseded component files rather than requiring users to stack revisions. The filename records its version and destination. Before changing versions in a running chat, keep a copy of the active configuration and verify any migration or checkpoint compatibility.
+
+For a reproducible bug report, include the pack name, exact file version, platform, relevant settings, a minimal fictional input, expected result and actual result. Remove personal data and private canon from the report. Use this repository's Issues for community-book problems and suggestions.
+
+## Availability and rights
+
+The files are available to download and use for roleplay. No separate redistribution license has been assigned in this repository yet; publication alone does not establish unrestricted relicensing or commercial redistribution rights. Third-party creator species and setting names remain subject to their respective owners' rights and canon.
+
+This repository contains only the community library. RP-AICE Suite itself is maintained separately at [RP-AICE](https://github.com/Myrakielmp4/RP-AICE).

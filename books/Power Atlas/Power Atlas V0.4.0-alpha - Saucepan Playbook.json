@@ -1,0 +1,71 @@
+{
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null,
+  "name": "Power Atlas V0.4.0-alpha — Decision checks",
+  "description": "Optional read-only checks of explicit fictional ability facts. Never grants abilities or owns gameplay state.",
+  "short_description": "Optional fictional power permission and interaction checks.",
+  "user_instructions": "Optional read-only evaluator for an explicitly established fictional ability; ordinary roleplay does not need commands. It checks declared facts, never establishes canon, performs the action, spends resources, applies damage, alters consent or stores power state. Scope S = world:actor:power:mode (each ID 1–12 lowercase ASCII letters/digits/underscore/hyphen, starting with a letter; ~ means unknown). The packet must use exactly one line, lowercase ASCII, <=200 characters excluding the !power-check prefix. All packets end in confirmed, which means the facts are submitted as confirmed, not independently verified. y/n/u = established yes/no/unknown; x = explicitly not applicable. A mismatch is not permission.\nAttempt: attempt|QUERY_SCOPE|FACT_SCOPE|FLAGS|confirmed. FLAGS = eight ordered characters for existence, permission, target, range, active form, access, cost availability, counterplay clearance. Only the last six may be x. A known blocking condition takes precedence over missing requirements; eligible means only that the supplied conditions pass.\nTemporary access: access|QUERY_SCOPE|RECIPIENT_SCOPE|SOURCE_SCOPE|grant-or-suppress|RULE|BASE|START|END|NOW|confirmed. RULE and BASE use y/n/u; the rule must establish the specific source, transfer/suppression, mode and recipient. BASE is the recipient's established prior permission, not the source's. Times are nonnegative integers (up to 999999999) on the same established fictional timeline; ~ unknown. The interval is [START,END), with END exclusive. Outside the interval, or if the rule denies the transfer, use BASE; no permanent learning/removal. This limited evaluator requires a common world and power/mode identifier, not arbitrary conversion between worlds or modes.\nOverlap: overlap|SCOPE_A|INSTANCE_A|SCOPE_B|INSTANCE_B|ACTIVE_A|ACTIVE_B|INTERSECTION|RELATION|confirmed. Instance IDs follow the same ID format; activity and intersection y/n/u. RELATION is coexist, combine, a-priority, b-priority, cancel or u. Only a declared relation for the two confirmed overlapping effects is returned; no effect is automatically cancelled, stacked or applied. Never use a family name as proof of interaction.\nIn JanitorAI/vFlip prefix an explicit packet with !power-check and a space; in Saucepan use the request field or the same chat prefix. No shared technical memory or automatic extraction. Other formats retain these semantic rules without runtime. Physical Dynamics owns reservations, Gameplay Mechanics owns exact game transactions, Scale Dynamics owns dimensions, Living Species owns anatomy; use their confirmed results as facts, not inferred calls. Unknown or invalid inputs stay unresolved or rejected. Do not print technical reports in ordinary narration.",
+  "fallback_user_instructions": "Use the Power Atlas lore to reason about only established powers. This evaluator does not resolve an action or mutate canon. Do not require commands during roleplay.",
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": true,
+  "allow_use_as_template": false,
+  "definition": {
+    "variables": [
+      {
+        "id": "pa_request",
+        "name": "pa_request",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pa_status",
+        "name": "pa_status",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pa_result",
+        "name": "pa_result",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "pa_check",
+          "label": "Read-only evaluation of explicitly confirmed power facts",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "local function split(s,sep)\n local a={} for v in (s..sep):gmatch('(.-)'..(sep=='|' and '|' or ':')) do a[#a+1]=v end return a\nend\nlocal function id(s)return type(s)=='string' and (s=='~' or (#s<=12 and s:match('^[a-z][a-z0-9_%-]*$')~=nil)) end\nlocal function scope(s)local a=split(s,':');if #a~=4 then return nil end;for _,v in ipairs(a) do if not id(v) then return nil end end;return a end\nlocal function tri(s)return s=='y' or s=='n' or s=='u' end\nlocal function time(s)if s=='~' then return nil,true end;if #s>9 or (s~='0' and not s:match('^[1-9][0-9]*$')) then return nil,false end;return tonumber(s),true end\nlocal function compare(a,b,indices)\n local unknown=false\n for _,i in ipairs(indices) do if a[i]=='~' or b[i]=='~' then unknown=true elseif a[i]~=b[i] then return 'different' end end\n return unknown and 'unknown' or 'equal'\nend\nlocal labels={'existence','permission','target','range','form','access','cost','counterplay'}\nlocal function request(raw)\n local function bad(s)return s,'' end\n local function ok(s)return 'ok',s end\n if type(raw)~='string' or raw=='' or raw:find('[^a-z0-9|:_~%-]') then return bad('wrong_shape') end\n if #raw>200 then return bad('request_budget') end\n local p=split(raw,'|');local op=p[1];local arity=({attempt=5,access=11,overlap=10})[op];if not arity or #p~=arity then return bad('wrong_shape') end\n if p[#p]~='confirmed' then return bad('unconfirmed') end\n local a,b=scope(p[2]),scope(p[op=='overlap' and 4 or 3]);if not a or not b then return bad('invalid_scope') end\n if op=='attempt' then\n  local f=p[4];if not f:match('^[ynu][ynu][ynux][ynux][ynux][ynux][ynux][ynux]$') then return bad('invalid_gate') end\n  local eq=compare(a,b,{1,2,3,4});if eq=='different' then return bad('scope_mismatch') end;if eq=='unknown' then return ok('unresolved:scope') end\n  local no,unknown={},{};for i,l in ipairs(labels) do local x=f:sub(i,i);if x=='n' then no[#no+1]=l elseif x=='u' then unknown[#unknown+1]=l end end\n  if #no>0 then return ok('blocked:'..table.concat(no,',')) end;if #unknown>0 then return ok('unresolved:'..table.concat(unknown,',')) end;return ok('eligible:declared_requirements')\n end\n if op=='access' then\n  local src,kind,rule,base=scope(p[4]),p[5],p[6],p[7];local start,vs=time(p[8]);local finish,ve=time(p[9]);local now,vn=time(p[10]);\n  if not src then return bad('invalid_scope') end\n  if (kind~='grant' and kind~='suppress') or not tri(rule) or not tri(base) then return bad('invalid_gate') end\n  if not vs or not ve or not vn then return bad('invalid_time') end\n  if start and finish and start>=finish then return bad('invalid_interval') end\n  local eq,from=compare(a,b,{1,2,3,4}),compare(src,b,{1,3,4});if eq=='different' then return bad('scope_mismatch') end;if from=='different' then return bad('incompatible_source') end\n  if eq=='unknown' or from=='unknown' or src[2]=='~' then return ok('unresolved:scope') end\n  if rule=='n' or now and ((start and now<start) or (finish and now>=finish)) then return ok('permission:'..base) end\n  if not start or not finish or not now then return ok('unresolved:time') end\n  if rule=='u' then return ok('unresolved:transfer_rule') end\n  return ok('permission:'..(kind=='grant' and 'y' or 'n'))\n end\n local ia,ib,aa,bb,hit,rel=p[3],p[5],p[6],p[7],p[8],p[9];if not id(ia) or not id(ib) then return bad('invalid_scope') end\n if not tri(aa) or not tri(bb) or not tri(hit) then return bad('invalid_gate') end\n if not ({coexist=true,combine=true,['a-priority']=true,['b-priority']=true,cancel=true,u=true})[rel] then return bad('invalid_relation') end\n if compare(a,b,{1})=='different' then return bad('scope_mismatch') end\n if ia=='~' or ib=='~' or table.concat(a,':'):find('~',1,true) or table.concat(b,':'):find('~',1,true) then return ok('unresolved:scope') end\n if compare(a,b,{1,2,3,4})=='equal' and ia==ib then return bad('duplicate_effect') end\n if aa=='n' or bb=='n' or hit=='n' then return ok('no_interaction:declared_disjoint_or_inactive') end\n if aa=='u' or bb=='u' or hit=='u' then return ok('unresolved:activity_or_intersection') end\n return ok(rel=='u' and 'unresolved:interaction_rule' or 'rule:'..rel)\nend\n\nif type(state)~='table' then return {} end\nlocal function out(s,r)return {pa_status=s,pa_result=r,pa_request=''} end\nlocal pending=state.pa_request\nif pending==nil then pending='' end\nif type(pending)~='string' then return out('wrong_shape','') end\nlocal trigger='!power-check '\nlocal direct=nil\nif type(user_message)=='string' then\n if user_message=='!power-check' then direct='' elseif user_message:sub(1,#trigger)==trigger then direct=user_message:sub(#trigger+1) end\nend\nif direct~=nil and pending~='' and direct~=pending then return out('conflicting_requests','') end\nif direct==nil and pending=='' then return out('','') end\nlocal s,r=request(direct~=nil and direct or pending)\nreturn out(s,r)\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "id": "98fc5748-cdff-5304-bf84-599d935f30b1"
+}

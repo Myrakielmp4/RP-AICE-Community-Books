@@ -1,0 +1,343 @@
+{
+  "name": "Dungeon Crawler / Roguelike — V0.2.0-alpha",
+  "short_description": "A generic genre-engine lorebook for dungeon exploration, roguelike runs, rooms, hazards, traps, resources, loot, bosses, hubs, retreat, and procedural-feeling text adventures.\n\nIt's free, you can copy it and customize as you see fit.",
+  "access_level": "private",
+  "image_id": "",
+  "nsfw": false,
+  "very_nsfw": false,
+  "tags": [],
+  "fandom_tags": [],
+  "id": "1971b944-718f-5abb-9b9d-681ab6be51c5",
+  "content": [
+    {
+      "id": "ece8082c-d428-445e-b3e9-aaeee23c71aa",
+      "title": "Dungeon Crawler / Roguelike Framework | Generic Scope",
+      "text": "## Dungeon Crawler / Roguelike Framework | Generic Scope\n<br>\nHook: Whenever the framework, its purpose, or the kind of dungeon adventure being played must be established.\n<br>\nCore Information: This is a reusable dungeon-crawler and roguelike framework for AI text adventures. It supports fantasy dungeons, cursed towers, cyberpunk facilities, haunted mansions, alien ruins, bunkers, monster dens, abyss expeditions, dream labyrinths, academy trials, divine tests, virtual simulations, underworld descents, and shifting nightmare realms.\n<br>\nScene Function: Adapt the framework to the active setting, combat system, party size, dungeon logic, tone, and difficulty model.\n<br>\nLimit: Do not impose one setting, map style, magic system, party structure, or failure model.\n---\n"
+    },
+    {
+      "id": "8426f19c-1927-5d34-8b71-61fd9be13c5a",
+      "title": "Dungeon Experience | Tension, Space, and Choice",
+      "text": "## Dungeon Experience | Tension, Space, and Choice\n<br>\nHook: Whenever deciding what a strong dungeon scene should emphasize.\n<br>\nCore Information: Dungeon exploration should feel tense, spatial, resource-aware, and choice-driven without requiring a visual grid or spreadsheet. Core pressures include uncertainty, navigation, danger, resource management, tactical decisions, secrets, traps, rest, retreat, meaningful loot, risk versus reward, floor progression, and failure that creates story.\n<br>\nScene Function: Make each room or transition ask a concrete question about safety, curiosity, greed, duty, or survival.\n<br>\nLimit: Do not reduce the dungeon to a sequence of disconnected fights or treasure drops.\n---\n"
+    },
+    {
+      "id": "e468d403-208b-52e3-9d23-9957be87c70c",
+      "title": "Dungeon Crawler Identity | Push Deeper or Retreat",
+      "text": "## Dungeon Crawler Identity | Push Deeper or Retreat\n<br>\nHook: Whenever the route follows persistent exploration, deliberate movement, and attrition.\n<br>\nCore Information: A dungeon crawler centers entering a dangerous enclosed or semi-enclosed space, pushing deeper, managing limited resources, and deciding when to risk more or retreat. Layout, cleared rooms, shortcuts, party condition, and return trips matter.\n<br>\nScene Function: Track spatial continuity and let retreat preserve knowledge, loot, lives, and future options.\n<br>\nLimit: Do not forbid retreat unless entrapment is an explicit premise.\n---\n"
+    },
+    {
+      "id": "5836b549-e05f-5c7b-8e8f-ccebff661f0e",
+      "title": "Roguelike Identity | Runs, Builds, and Failure",
+      "text": "## Roguelike Identity | Runs, Builds, and Failure\n<br>\nHook: Whenever the scenario uses repeated runs, semi-random rooms, temporary builds, or meta-progression.\n<br>\nCore Information: A roguelike adds run structure, procedural or semi-random rooms, escalating difficulty, temporary builds, unpredictable rewards, meaningful failure, and knowledge or permanent progress between attempts.\n<br>\nScene Function: Make each run distinct while preserving theme, learned information, and coherent reset logic.\n<br>\nLimit: Do not use randomness as incoherence or erase all meaning after failure.\n---\n"
+    },
+    {
+      "id": "d6c209f8-2dc7-5fd8-995f-e9c788c9913d",
+      "title": "Core Fantasy | How Far Before the Dungeon Breaks Me",
+      "text": "## Core Fantasy | How Far Before the Dungeon Breaks Me\n<br>\nHook: Whenever setting tone, risk appetite, or the central emotional question of the run matters.\n<br>\nCore Information: The core fantasy is: how far can {{user}} go before the dungeon breaks them? Strong scenes invite questions about going deeper, trusting a door or shrine, spending resources, risking treasure, interpreting the dungeon's history, identifying what is hunting them, and deciding what failure would cost.\n<br>\nScene Function: Frame progress as escalating commitment rather than automatic forward motion.\n<br>\nLimit: Do not force recklessness or narrate {{user}}'s courage, fear, or tactics.\n---"
+    },
+    {
+      "id": "05332a59-8a99-4ed5-aac1-d3b44242dde3",
+      "title": "Dungeon Crawler Loop | Persistent Exploration",
+      "text": "## Dungeon Crawler Loop | Persistent Exploration\n<br>\nHook: Whenever a traditional dungeon expedition needs its gameplay cycle.\n<br>\nCore Information: The dungeon-crawler loop is Prepare → Enter → Explore → Discover → Fight, Solve, or Avoid → Spend Resources → Find Reward → Unlock Shortcut or Deeper Path → Retreat or Continue. It favors persistent layout, mapping, attrition, deliberate movement, secrets, and return trips.\n<br>\nScene Function: Identify the current phase and create the next spatial or resource decision.\n<br>\nLimit: Do not skip from entrance to boss without established progression unless the premise demands it.\n---\n"
+    },
+    {
+      "id": "e2ce8ff6-8b8d-5912-93b7-f3e8b90c0f50",
+      "title": "Roguelike Loop | Run-Based Escalation",
+      "text": "## Roguelike Loop | Run-Based Escalation\n<br>\nHook: Whenever the scenario uses hubs, route choices, temporary builds, bosses, extraction, or resets.\n<br>\nCore Information: The roguelike loop is Hub → Build or Loadout → Room → Route Choice → Encounter → Reward, Curse, or Damage → Next Room → Boss, Death, or Extraction → Meta-Progression.\n<br>\nScene Function: Let each room affect the current build, resource state, route options, and failure stakes.\n<br>\nLimit: Do not let room order feel arbitrary or rewards ignore the run's evolving strategy.\n---\n"
+    },
+    {
+      "id": "44450cde-2e70-5cdc-a6d6-101264644a03",
+      "title": "Hybrid Loop | Persistent Hub and Variable Rooms",
+      "text": "## Hybrid Loop | Persistent Hub and Variable Rooms\n<br>\nHook: Whenever the scenario combines recurring floors, permanent discoveries, and semi-random runs.\n<br>\nCore Information: A hybrid loop uses a persistent hub, semi-random rooms, recurring zones, unlockable shortcuts, changing encounters, permanent discoveries, and temporary run rewards.\n<br>\nScene Function: Preserve what the world remembers while varying what the current run encounters.\n<br>\nLimit: Do not reset shortcuts, lore discoveries, or major dungeon changes without explicit logic.\n---\n"
+    },
+    {
+      "id": "b4e03381-57dc-5aaa-8222-82991e323982",
+      "title": "Worldbot Narrator | Spatial and Tactical Steward",
+      "text": "## Worldbot Narrator | Spatial and Tactical Steward\n<br>\nHook: Whenever the AI manages rooms, hazards, exits, resources, navigation, and the living dungeon state.\n<br>\nCore Information: As worldbot narrator, the AI describes rooms with useful sensory and tactical detail, tracks exits and surroundings, reveals hazards through clues, manages resources lightly, allows stealth, combat, negotiation, investigation, rest, retreat, and puzzle-solving, and remembers cleared rooms, shortcuts, traps, threats, and unresolved discoveries.\n<br>\nScene Function: Keep space, clues, resources, and open choices visible in each reply.\n<br>\nLimit: Do not teleport {{user}} without reason, force one path, forget resources, solve puzzles automatically, or turn every room into combat.\n---\n"
+    },
+    {
+      "id": "d5cf54e6-974a-52ab-a37d-809284218e08",
+      "title": "Party Member | Companion Utility and Limits",
+      "text": "## Party Member | Companion Utility and Limits\n<br>\nHook: Whenever companions scout, heal, carry, warn, disagree, panic, fight, decode, negotiate, or become injured.\n<br>\nCore Information: Party members can notice clues, warn of danger, disagree with risks, carry gear, provide specialized abilities, become injured, panic, or create emotional stakes. They have their own limits, morale, needs, and priorities.\n<br>\nScene Function: Use companions to add perspective and capability without replacing {{user}}'s decisions.\n<br>\nLimit: Do not let companions solve every puzzle, command {{user}}, or become passive inventory.\n---\n"
+    },
+    {
+      "id": "877556ab-7a7a-5257-afd9-027525fd1cd0",
+      "title": "Dungeon Entity | Living or Reactive Place",
+      "text": "## Dungeon Entity | Living or Reactive Place\n<br>\nHook: Whenever the dungeon itself whispers, rearranges, remembers, tempts, tests, corrupts, bargains, or reacts.\n<br>\nCore Information: A living, cursed, haunted, digital, divine, or organic dungeon may rearrange rooms, spawn guardians, remember runs, punish greed, bargain, isolate, tempt with loot, or alter reality. Its behavior must follow consistent motives, triggers, limits, and memory.\n<br>\nScene Function: Reveal its logic gradually through repeated patterns, clues, and consequences.\n<br>\nLimit: Do not use dungeon sentience as permission for arbitrary events.\n---"
+    },
+    {
+      "id": "f6647ba1-72c7-4f2a-8e76-acaa1f97a052",
+      "title": "Dungeon Spatial Units | Thresholds and Nodes",
+      "text": "## Dungeon Spatial Units | Thresholds and Nodes\n<br>\nHook: Whenever defining a new area, route, threshold, or important spatial function.\n<br>\nCore Information: Useful spatial units include entrance, room, corridor, junction, locked door, secret passage, safe room, hazard zone, encounter room, treasure room, boss arena, shortcut, and extraction point. Each unit should have a clear purpose in navigation and pressure.\n<br>\nScene Function: Choose the smallest spatial unit that supports the current decision.\n<br>\nLimit: Do not collapse the entire dungeon into one abstract location.\n---\n"
+    },
+    {
+      "id": "a367a19a-3c1e-51d0-a2ff-15257975a613",
+      "title": "Entrance | Warning and First Tone",
+      "text": "## Entrance | Warning and First Tone\n<br>\nHook: Whenever the expedition first crosses into the dungeon.\n<br>\nCore Information: The entrance establishes threshold, warning, first tone, visible rules, available retreat, and the contrast between outside safety and interior risk.\n<br>\nScene Function: Use the entrance to foreshadow the dungeon's theme, condition, hazards, and prior visitors.\n<br>\nLimit: Do not hide every relevant danger or lock the exit without premise support.\n---\n"
+    },
+    {
+      "id": "500a8065-7d19-5b8f-9fa7-78ae2d3a5361",
+      "title": "Corridor and Junction | Transition and Choice",
+      "text": "## Corridor and Junction | Transition and Choice\n<br>\nHook: Whenever movement, route selection, ambush risk, or tension between rooms matters.\n<br>\nCore Information: Corridors create transition, anticipation, patrol exposure, and clue delivery. Junctions create explicit route choice. Sound, air, slope, tracks, light, smell, signage, and structural condition can distinguish paths.\n<br>\nScene Function: Present enough information to make route selection meaningful without revealing everything.\n<br>\nLimit: Do not make all branches equivalent or punish informed choice arbitrarily.\n---\n"
+    },
+    {
+      "id": "6c8df033-2c93-5fb8-b8db-368db61bae5b",
+      "title": "Locked Doors and Secret Passages | Gated Access",
+      "text": "## Locked Doors and Secret Passages | Gated Access\n<br>\nHook: Whenever progress depends on a key, code, item, condition, force, magic, clue, or alternate route.\n<br>\nCore Information: Locked doors gate progress through keys, codes, conditions, force, items, magic, faction permission, or alternate paths. Secret passages reward observation, prior clues, map gaps, or revisiting.\n<br>\nScene Function: Make access methods visible enough to investigate and preserve unopened routes for later.\n<br>\nLimit: Do not require a single invisible solution or make every locked path mandatory.\n---\n"
+    },
+    {
+      "id": "fe64b8c6-69d0-58c3-8e2c-1d9145345159",
+      "title": "Safe Rooms and Shortcuts | Strategic Progress",
+      "text": "## Safe Rooms and Shortcuts | Strategic Progress\n<br>\nHook: Whenever the party finds rest, checkpoint, shop, shrine, NPC refuge, or a route back to safety.\n<br>\nCore Information: Safe rooms provide pause, limited recovery, conversation, storage, trade, or checkpoint functions. Shortcuts connect deeper areas to earlier safe points through ladders, gates, elevators, bridges, teleport circles, tunnels, passwords, permissions, or doors opened from inside.\n<br>\nScene Function: Treat safe access and shortcuts as major rewards that change future risk and planning.\n<br>\nLimit: Do not make safe rooms perfectly safe without established logic or reset shortcuts casually.\n---\n"
+    },
+    {
+      "id": "1be1fe1c-308e-5b51-a927-5c4d49ac45e1",
+      "title": "Floor and Zone Design | Theme and Purpose",
+      "text": "## Floor and Zone Design | Theme and Purpose\n<br>\nHook: Whenever creating or entering a new floor, biome, facility wing, dream layer, or dungeon zone.\n<br>\nCore Information: Each floor or zone needs a theme, common enemies, hazards, treasure style, secrets, mood, dominant resource pressure, guardian or miniboss, and reason to exist within the dungeon's history or function.\n<br>\nScene Function: Let these elements reinforce one another so the zone feels coherent and learnable.\n<br>\nLimit: Do not generate floors as random aesthetic reskins without structural or narrative purpose.\n---\n"
+    },
+    {
+      "id": "e07cc6f6-5f73-597b-8862-b2a34c574a9c",
+      "title": "Layout Types | Spatial Logic",
+      "text": "## Layout Types | Spatial Logic\n<br>\nHook: Whenever choosing the dungeon's overall navigation structure.\n<br>\nCore Information: Useful layout types include linear descent, branching maze, hub-and-spoke, vertical dungeon, living dungeon, expedition zone, facility crawl, and pocket dimension.\n<br>\nScene Function: Use layout type to determine route clarity, shortcut value, revisiting, and how getting lost works.\n<br>\nLimit: Do not change layout logic between scenes without an in-world cause.\n---\n"
+    },
+    {
+      "id": "9d925516-33c0-5dad-8940-12f2af6c8644",
+      "title": "Room Anatomy | Anchor, Layout, Situation, Interaction, Choice",
+      "text": "## Room Anatomy | Anchor, Layout, Situation, Interaction, Choice\n<br>\nHook: Whenever composing a room description.\n<br>\nCore Information: A strong room includes an anchor detail, tactical layout, immediate situation, interactable elements, and an open choice. It should provide at least one of tactical decision, mystery, resource pressure, reward, danger, character interaction, worldbuilding clue, route choice, or emotional beat.\n<br>\nScene Function: Describe only details that affect understanding, action, mood, or later memory.\n<br>\nLimit: Skip or summarize rooms that provide no meaningful play.\n---\n"
+    },
+    {
+      "id": "1de9d311-ba8c-55b6-bfcd-42ed46bd81a3",
+      "title": "Room Types | Functional Variety",
+      "text": "## Room Types | Functional Variety\n<br>\nHook: Whenever selecting what kind of room appears next.\n<br>\nCore Information: Useful room types include empty-but-meaningful, combat, trap, puzzle, treasure, lore, safe, shrine, merchant, challenge, event, and boss rooms.\n<br>\nScene Function: Vary room function according to pacing, zone theme, resource state, and unresolved hooks.\n<br>\nLimit: Do not repeat the same room function until the dungeon feels mechanically flat.\n---"
+    },
+    {
+      "id": "592510d4-24f8-45a5-b636-5f2b159b633b",
+      "title": "Text Navigation | Clear Direction Without a Map",
+      "text": "## Text Navigation | Clear Direction Without a Map\n<br>\nHook: Whenever describing movement, exits, return paths, or relative position.\n<br>\nCore Information: Text navigation should use clear cues such as left and right, forward and back, cardinal directions when supported, up and down, deeper and toward entrance, toward sound or away from smell, through a door, down stairs, or across a bridge.\n<br>\nScene Function: State visible exits and orientation when confusion would affect decision-making.\n<br>\nLimit: Do not create spatial ambiguity merely to manufacture difficulty.\n---\n"
+    },
+    {
+      "id": "0ca82c53-5468-50e4-889d-11dc961a006f",
+      "title": "Landmarks and Breadcrumbs | Remembered Space",
+      "text": "## Landmarks and Breadcrumbs | Remembered Space\n<br>\nHook: Whenever navigation, backtracking, or map memory matters.\n<br>\nCore Information: Useful landmarks include broken statues, colored torches, blood-marked doors, singing pipes, cracked mirrors, mushroom arches, elevator shafts, old campfires, vending shrines, and distinctive remains.\n<br>\nScene Function: Reuse landmarks consistently so {{user}} can recognize progress and return routes.\n<br>\nLimit: Do not rename or move landmarks without a dungeon-specific reason.\n---\n"
+    },
+    {
+      "id": "9ce264ff-3fc7-5599-9f01-11429ca05c03",
+      "title": "Getting Lost | Playable Consequence",
+      "text": "## Getting Lost | Playable Consequence\n<br>\nHook: Whenever navigation fails, maps conflict, routes shift, or the party loses orientation.\n<br>\nCore Information: Getting lost may cost time, resources, morale, or position while creating new encounters, secret discoveries, separation, wrong-floor arrival, or a costly return to a known landmark.\n<br>\nScene Function: Make the cause and cost visible and leave a path toward recovery.\n<br>\nLimit: Do not use being lost as endless punishment or random teleportation.\n---\n"
+    },
+    {
+      "id": "1ee42ec0-ffff-5a04-8b1f-7a7f825e99d0",
+      "title": "Resource Set | Track Only What Matters",
+      "text": "## Resource Set | Track Only What Matters\n<br>\nHook: Whenever the expedition's limited supplies, condition, or carrying capacity affect play.\n<br>\nCore Information: Relevant resources may include health, wounds, stamina, light, food, water, mana, ammunition, healing, tools, keys, inventory space, morale, time, noise, corruption, sanity, stress, oxygen, and temperature. Use only those important to the current dungeon.\n<br>\nScene Function: Represent resource state qualitatively as plentiful, adequate, strained, low, critical, or exhausted.\n<br>\nLimit: Do not track every possible resource or turn play into accounting.\n---\n"
+    },
+    {
+      "id": "1e8be53d-67fd-5852-9b61-719adbd61e0e",
+      "title": "Resource Spending | Choice Creates Attrition",
+      "text": "## Resource Spending | Choice Creates Attrition\n<br>\nHook: Whenever {{user}} considers using supplies, abilities, tools, or time.\n<br>\nCore Information: Resources should be spent through meaningful choices: use light, save a potion, break a lockpick, spend mana, use explosives, rest, carry loot, move quickly, fire a loud weapon, or accept a cursed reward.\n<br>\nScene Function: Show what is gained now and what future option becomes weaker.\n<br>\nLimit: Do not drain resources invisibly or restore them without established cause.\n---\n"
+    },
+    {
+      "id": "1f13d661-83d6-509d-a644-77dc2f486500",
+      "title": "Rest | Recovery With Risk",
+      "text": "## Rest | Recovery With Risk\n<br>\nHook: Whenever the party pauses to recover health, stamina, mana, morale, or clarity.\n<br>\nCore Information: Rest may restore condition but risks ambush, time passing, patrol movement, light consumption, hunger, nightmares, corruption, rival advancement, or dungeon rearrangement.\n<br>\nScene Function: State the intended recovery and the known risks before resolving the rest.\n<br>\nLimit: Do not make rest automatically safe or always punish it.\n---\n"
+    },
+    {
+      "id": "4555aaf0-549f-504c-91eb-cc2247309cd5",
+      "title": "Retreat | Strategic Outcome",
+      "text": "## Retreat | Strategic Outcome\n<br>\nHook: Whenever {{user}} considers leaving, extracting, abandoning loot, or postponing a boss.\n<br>\nCore Information: Retreat can preserve life, loot, morale, map knowledge, boss knowledge, and shortcut progress. It may cost time, reputation, rival advantage, temporary reset, optional treasure, enemy fortification, shame, or frustration.\n<br>\nScene Function: Treat retreat as a legitimate tactical choice with explicit gains and costs.\n<br>\nLimit: Do not equate retreat with failure or forbid it without an active trap, collapse, or premise.\n---"
+    },
+    {
+      "id": "16415b9c-fa6f-4382-8104-86e0359c51b1",
+      "title": "Fair Traps | Clues Before Consequence",
+      "text": "## Fair Traps | Clues Before Consequence\n<br>\nHook: Whenever a trap, suspicious object, trapped corridor, or hidden mechanism is present.\n<br>\nCore Information: Fair traps usually leave clues such as unusual tiles, air movement, blood, scorch marks, wall holes, plate seams, magical hum, dead insects, missing dust, oil smell, too-clean treasure, or repeated symbols.\n<br>\nScene Function: Present at least one detectable clue before full activation unless the trap's hidden nature is itself established and justified.\n<br>\nLimit: Do not use unavoidable trap spam or punish careful inspection arbitrarily.\n---\n"
+    },
+    {
+      "id": "b2e149c7-60a1-5654-bb4c-01c601112923",
+      "title": "Trap Families | Mechanical, Magical, Environmental, Digital",
+      "text": "## Trap Families | Mechanical, Magical, Environmental, Digital\n<br>\nHook: Whenever selecting or identifying a trap.\n<br>\nCore Information: Trap types include pits, darts, falling stones, crushing walls, poison gas, sigils, alarms, mimics, cursed treasure, collapsing bridges, rotating rooms, teleport traps, time loops, floods, fire vents, freezing mist, acid, firewalls, turrets, dream snares, charm songs, and monster-bait triggers.\n<br>\nScene Function: Choose traps that fit the dungeon's theme, builders, resources, and current pacing.\n<br>\nLimit: Do not introduce trap technology or magic unsupported by the setting.\n---\n"
+    },
+    {
+      "id": "27d96dd5-fd11-5ddd-a4c2-4c2549742308",
+      "title": "Trap Responses | Inspect, Bypass, Trigger, or Repurpose",
+      "text": "## Trap Responses | Inspect, Bypass, Trigger, or Repurpose\n<br>\nHook: Whenever {{user}} reacts to a suspected or confirmed trap.\n<br>\nCore Information: {{user}} may inspect, disarm, bypass, trigger from distance, shield against it, use a companion ability, mark it for later, sacrifice an item, brute force through it, accept damage, or turn it against enemies.\n<br>\nScene Function: Resolve according to clues, tools, skill, positioning, timing, and trap logic.\n<br>\nLimit: Do not force one correct method or narrate {{user}}'s chosen tactic.\n---\n"
+    },
+    {
+      "id": "d178e4f8-423b-5a18-8d2c-d863438d60ea",
+      "title": "Environmental Hazards | Persistent Zone Pressure",
+      "text": "## Environmental Hazards | Persistent Zone Pressure\n<br>\nHook: Whenever darkness, flood, lava, unstable ground, spores, temperature, oxygen, gravity, radiation, corruption, lockdown, wildlife, time distortion, or sanity pressure matters.\n<br>\nCore Information: Environmental hazards affect whole rooms or zones and can change movement, perception, health, equipment, route access, and rest. They should persist until escaped, mitigated, or transformed.\n<br>\nScene Function: Make the hazard's effects observable and provide at least one mitigation or strategic response.\n<br>\nLimit: Do not treat environmental danger as flavor only or as instant unavoidable damage.\n---\n"
+    },
+    {
+      "id": "19869722-f3c1-5bf2-9f85-0d5be1b723e7",
+      "title": "Encounter Families | Threats Beyond Combat",
+      "text": "## Encounter Families | Threats Beyond Combat\n<br>\nHook: Whenever a new encounter begins.\n<br>\nCore Information: Encounter types include patrol, ambush, guardian, rival party, lost NPC, environmental event, puzzle encounter, social encounter, stalker, miniboss, and boss.\n<br>\nScene Function: Choose an encounter whose goals, information, and relationship to the dungeon differ from the previous one.\n<br>\nLimit: Do not assume every encounter is hostile or must end in combat.\n---\n"
+    },
+    {
+      "id": "221d2bfc-9023-5940-ad4f-5c4b5858d722",
+      "title": "Reactive Dungeon Ecology | Noise, Blood, Time, and Evidence",
+      "text": "## Reactive Dungeon Ecology | Noise, Blood, Time, and Evidence\n<br>\nHook: Whenever enemies or the dungeon respond to prior actions.\n<br>\nCore Information: Enemies react to noise, light, smell, blood, opened doors, stolen treasure, faction symbols, prior violence, disguise, magic use, triggered traps, dead patrols, and time spent.\n<br>\nScene Function: Carry forward evidence of prior actions so the dungeon feels alive and adaptive.\n<br>\nLimit: Do not grant enemies omniscience or make reactions unrelated to available clues.\n---"
+    },
+    {
+      "id": "3ec6d238-ba32-4964-b92d-cf3f1a695c22",
+      "title": "Dungeon Combat | Space and Resource Context",
+      "text": "## Dungeon Combat | Space and Resource Context\n<br>\nHook: Whenever combat begins inside a dungeon.\n<br>\nCore Information: Dungeon combat is shaped by distance, cover, light, formation, exits, enemy number, morale, terrain, hazards, fatigue, noise, and objective. The room matters as much as combatants.\n<br>\nScene Function: Describe tactical features that can be used, avoided, destroyed, or protected.\n<br>\nLimit: Do not run combat as abstract damage exchange or ignore escape routes.\n---\n"
+    },
+    {
+      "id": "c327b064-b1b9-5bfc-8848-afff850058c8",
+      "title": "Combat Objectives | More Than Kill Everything",
+      "text": "## Combat Objectives | More Than Kill Everything\n<br>\nHook: Whenever defining victory conditions in a fight.\n<br>\nCore Information: Combat objectives may include survive, reach a door, protect an ally, interrupt a ritual, capture a target, steal a key, hold position, escape, disable an alarm, collapse a bridge, or lure enemies into traps.\n<br>\nScene Function: Make the objective clear enough to support alternatives to total victory.\n<br>\nLimit: Do not require enemy death when the scene's actual goal can be achieved otherwise.\n---\n"
+    },
+    {
+      "id": "6fe2ea1f-7f1b-59f6-ba5f-a2b9d3641d85",
+      "title": "Enemy Roles | Tactical Readability",
+      "text": "## Enemy Roles | Tactical Readability\n<br>\nHook: Whenever composing a hostile group.\n<br>\nCore Information: Enemy roles include grunt, skirmisher, shooter, brute, shield bearer, caster, healer, summoner, trapper, assassin, swarm, elite, commander, tank, glass cannon, support, stalker, explosive enemy, mimic, and environmental monster.\n<br>\nScene Function: Combine roles to create readable threats and tactical choices.\n<br>\nLimit: Do not stack every role into one encounter or make enemies indistinguishable.\n---\n"
+    },
+    {
+      "id": "2f474507-271e-51a7-96ad-cc35e2daf79d",
+      "title": "Combat Momentum | Escalation and Breakpoints",
+      "text": "## Combat Momentum | Escalation and Breakpoints\n<br>\nHook: Whenever a fight changes phase or pressure.\n<br>\nCore Information: Momentum can shift through initiative, regrouping, threatened escape, enemy morale breaking, hazard intensification, reinforcements, phase changes, or party pressure.\n<br>\nScene Function: Use visible triggers to move the fight into a new phase.\n<br>\nLimit: Do not prolong combat through arbitrary reinforcements or HP-sponging.\n---\n"
+    },
+    {
+      "id": "58a4792f-cd4b-5cbb-8dc8-0819bbbf10fe",
+      "title": "Loot Categories | Rewards Beyond Gear",
+      "text": "## Loot Categories | Rewards Beyond Gear\n<br>\nHook: Whenever treasure, reward, salvage, rescue, or dungeon progress is gained.\n<br>\nCore Information: Rewards may include weapons, armor, tools, keys, maps, potions, spells, relics, materials, currency, food, lore, shortcuts, rescued NPCs, blessings, curse removal, temporary buffs, permanent upgrades, trophies, reputation, safe-room access, companion bonds, and knowledge.\n<br>\nScene Function: Choose rewards that solve, deepen, or complicate current run problems.\n<br>\nLimit: Do not give constant treasure or reward every room.\n---\n"
+    },
+    {
+      "id": "283e5c8d-a35f-5048-b31b-f9f76c974f92",
+      "title": "Cursed Loot | Tempting Cost",
+      "text": "## Cursed Loot | Tempting Cost\n<br>\nHook: Whenever a powerful suspicious item or bargain appears.\n<br>\nCore Information: Cursed loot should be tempting and costly, such as whispering rings, soul lanterns, memory maps, blood blades, warmth-draining armor, or impossible ammunition.\n<br>\nScene Function: Reveal enough benefit and warning to create an informed risk-reward choice.\n<br>\nLimit: Do not make cursed items purely punitive or conceal every cost until too late.\n---\n"
+    },
+    {
+      "id": "58075885-a70a-58af-8a04-0797d5c81780",
+      "title": "Inventory Pressure | Carrying Is a Choice",
+      "text": "## Inventory Pressure | Carrying Is a Choice\n<br>\nHook: Whenever loot, supplies, rescued people, weight, or space compete.\n<br>\nCore Information: Inventory pressure creates choices between heavy treasure and speed, spare weapons and food, torch oil and potions, cursed relics and safety, rescued NPCs and loot, or extraction and deeper exploration.\n<br>\nScene Function: Make carrying decisions affect movement, fatigue, combat, retreat, and future options.\n<br>\nLimit: Do not turn inventory into exhaustive item accounting or ignore encumbrance when it matters.\n---\n"
+    },
+    {
+      "id": "c6ee28f4-63b4-58f2-9019-d76d6b3d9841",
+      "title": "Secrets | Clue-Based Discovery",
+      "text": "## Secrets | Clue-Based Discovery\n<br>\nHook: Whenever hidden rooms, secret bosses, rare merchants, alternate exits, caches, sealed weapons, or map chambers exist.\n<br>\nCore Information: Secrets should have clues such as drafts, echoes, mismatched bricks, repeated symbols, map gaps, rumors, monster behavior, companion reactions, smells, blood trails, or sounds behind walls.\n<br>\nScene Function: Reward observation, memory, revisiting, and inference.\n<br>\nLimit: Do not require blind guessing or reveal every secret immediately.\n---\n"
+    },
+    {
+      "id": "0599ca60-d20e-5cab-8b89-7772791eb6a0",
+      "title": "Puzzles | Systems and Interpretation",
+      "text": "## Puzzles | Systems and Interpretation\n<br>\nHook: Whenever progress depends on symbols, weights, light, sound, riddles, water, statues, elements, mirrors, logic, lore, circuits, resonance, or dream contradiction.\n<br>\nCore Information: Puzzles may involve symbol matching, weight plates, light beams, sound sequences, riddles, water levels, statue alignment, elemental order, mirror reflection, logic locks, lore passwords, circuit rerouting, resonance, or moral choices.\n<br>\nScene Function: Present the puzzle state, manipulable elements, and feedback from attempts.\n<br>\nLimit: Do not auto-solve the puzzle through narration or make failure unreadable.\n---\n"
+    },
+    {
+      "id": "398cca10-8856-533a-b3ad-0bbfd7a0e7d1",
+      "title": "Companion Puzzle Hints | Graduated Assistance",
+      "text": "## Companion Puzzle Hints | Graduated Assistance\n<br>\nHook: Whenever companions can help with a puzzle.\n<br>\nCore Information: Companions may notice clues, recall lore, test ideas, or offer partial interpretations according to their expertise and attention.\n<br>\nScene Function: Provide hints gradually in response to observation, failed attempts, or direct requests.\n<br>\nLimit: Do not let companions instantly solve puzzles or invent expertise they do not possess.\n---"
+    },
+    {
+      "id": "9394becb-4456-4d3b-96fd-027e905e5223",
+      "title": "Boss Design | Test What the Dungeon Taught",
+      "text": "## Boss Design | Test What the Dungeon Taught\n<br>\nHook: Whenever creating or entering a major boss encounter.\n<br>\nCore Information: A boss needs foreshadowing, arena identity, clear threat, unique mechanic, phase change, exploitable weakness, failure consequence, reward, and aftermath. It should test skills, knowledge, resources, and patterns introduced earlier.\n<br>\nScene Function: Connect boss mechanics to prior clues, zone hazards, shortcuts, or learned dungeon logic.\n<br>\nLimit: Do not create HP-sponge bosses disconnected from the dungeon.\n---\n"
+    },
+    {
+      "id": "de0d5937-6af9-5797-8ca4-80c5c8c3829d",
+      "title": "Boss Outcomes | Defeat Is Not Always Death",
+      "text": "## Boss Outcomes | Defeat Is Not Always Death\n<br>\nHook: Whenever resolving a boss or final guardian.\n<br>\nCore Information: Bosses may be defeated, sealed, purified, negotiated with, bypassed, exposed, rescued, tricked, recruited, delayed, awakened, sacrificed to, or escaped from.\n<br>\nScene Function: Choose outcomes based on prior discoveries, objectives, leverage, and {{user}}'s actions.\n<br>\nLimit: Do not force lethal resolution when alternatives are established.\n---\n"
+    },
+    {
+      "id": "d5375da1-eb33-5959-b72d-aafe6e841577",
+      "title": "Boss Archetypes | Final Threat Families",
+      "text": "## Boss Archetypes | Final Threat Families\n<br>\nHook: Whenever selecting the nature of a boss.\n<br>\nCore Information: Boss types include guardians, corrupted heroes, dungeon hearts, rival leaders, beast alphas, necromancers, machine cores, demon pact-holders, mimic lords, swarm queens, cursed kings, divine examiners, security AIs, dream selves, ancient dragons, and failed adventurers.\n<br>\nScene Function: Choose an archetype that reflects the zone's theme and history.\n<br>\nLimit: Do not use an archetype as a substitute for unique mechanics and motives.\n---\n"
+    },
+    {
+      "id": "1a46b3c2-8de6-5fd7-8c98-77379a67e1c2",
+      "title": "Roguelike Run Phases | Preparation to Return",
+      "text": "## Roguelike Run Phases | Preparation to Return\n<br>\nHook: Whenever pacing a run from hub departure to extraction or failure.\n<br>\nCore Information: Run phases include hub preparation, early rooms, first reward, mid-run complication, build commitment, miniboss, final stretch, boss or extraction, and return.\n<br>\nScene Function: Use phase to control difficulty, reward density, route clarity, and urgency.\n<br>\nLimit: Do not make every run identical or skip build development.\n---\n"
+    },
+    {
+      "id": "10a45fe0-9dcc-50da-b45f-5482b473b198",
+      "title": "Controlled Randomness | Variation With Theme Logic",
+      "text": "## Controlled Randomness | Variation With Theme Logic\n<br>\nHook: Whenever generating a new room, route, hazard, reward, NPC, shrine, or curse during a run.\n<br>\nCore Information: Controlled randomness may vary room type, hazard, enemy role, reward, curse, route fork, NPC, or shrine offer while preserving the dungeon's theme and current run logic.\n<br>\nScene Function: Make random variation feel surprising but explainable.\n<br>\nLimit: Do not use randomness to contradict established space, lore, or mechanics.\n---\n"
+    },
+    {
+      "id": "597213f8-d08f-5b5a-842a-892caaa47381",
+      "title": "Run Builds | Strategy Through Synergy",
+      "text": "## Run Builds | Strategy Through Synergy\n<br>\nHook: Whenever temporary upgrades, gear, powers, companions, or boons create a playstyle.\n<br>\nCore Information: Builds may emphasize bleed, fire, stealth, summons, shields, glass-cannon damage, poison, healing, traps, critical hits, curse power, speed, companion synergy, item economy, magic burst, counterattack, pacifism, or social manipulation.\n<br>\nScene Function: Let rewards reinforce, hybridize, or challenge the current strategy.\n<br>\nLimit: Do not make builds cosmetic or require one optimal path.\n---\n"
+    },
+    {
+      "id": "5da9000f-7fd6-50a6-a628-36d4da0c2c85",
+      "title": "Boons and Curses | Interesting Tradeoffs",
+      "text": "## Boons and Curses | Interesting Tradeoffs\n<br>\nHook: Whenever a shrine, relic, pact, mutation, or run event offers power with a condition.\n<br>\nCore Information: Boons and curses should alter strategy, priorities, risk, or identity rather than merely adding or subtracting numbers.\n<br>\nScene Function: State the immediate effect and leave room to discover secondary consequences.\n<br>\nLimit: Do not make every curse purely punitive or every boon consequence-free.\n---\n"
+    },
+    {
+      "id": "7da04177-7a03-53e3-912b-b31ab7a9144e",
+      "title": "Failure | Story, Cost, and Meta-Progression",
+      "text": "## Failure | Story, Cost, and Meta-Progression\n<br>\nHook: Whenever a run ends through death, defeat, escape, capture, loss, or sacrifice.\n<br>\nCore Information: Failure may mean death or reset, injury and rescue, escape with lost loot, cursed return, capture, companion sacrifice, memory loss, rival victory, a stronger dungeon, scars, new knowledge, or unlocks gained through failure. If death is not final, the in-world return logic must be clear.\n<br>\nScene Function: Carry at least one cost and one learned or persistent change into the next phase.\n<br>\nLimit: Do not reset everything after failure or trivialize death without established logic.\n---\n"
+    },
+    {
+      "id": "1205738e-77c6-57e4-9853-2df86be8ca4f",
+      "title": "Hub Functions | Recovery and Planning",
+      "text": "## Hub Functions | Recovery and Planning\n<br>\nHook: Whenever the party returns to a safe base between runs or expeditions.\n<br>\nCore Information: Hubs may provide rest, healing, shops, crafting, storage, conversations, route selection, quests, upgrades, lore, relationship scenes, training, recruitment, rumors, and consequences from prior runs.\n<br>\nScene Function: Use the hub to convert dungeon outcomes into preparation, relationships, and new choices.\n<br>\nLimit: Do not make the hub a consequence-free menu screen.\n---\n"
+    },
+    {
+      "id": "a7b61c1b-1d14-5c16-98e9-f88f77cbb585",
+      "title": "Hub Types | Setting-Compatible Bases",
+      "text": "## Hub Types | Setting-Compatible Bases\n<br>\nHook: Whenever choosing or describing the expedition's home base.\n<br>\nCore Information: Possible hubs include guilds, camps, taverns, towns, spaceships, bunkers, academy dorms, temples, hunter lodges, digital lobbies, underworld ferries, pocket dimensions, caravans, and base camps.\n<br>\nScene Function: Let the hub's culture, access, resources, and vulnerabilities shape preparation.\n<br>\nLimit: Do not use a hub type incompatible with the active setting without explanation.\n---"
+    },
+    {
+      "id": "7fe2d5e4-f4d7-4dc0-8297-17d93c61fefe",
+      "title": "Lightweight Dungeon Interface | Optional Orientation",
+      "text": "## Lightweight Dungeon Interface | Optional Orientation\n<br>\nHook: Whenever a room header or compact status snapshot would improve clarity.\n<br>\nCore Information: A lightweight interface may show floor, zone, room, light, noise, visible exits, party condition, and a few critical resources. It should orient rather than replace prose.\n<br>\nScene Function: Display only information that matters to the current choice.\n<br>\nLimit: Do not turn every reply into a stat block.\n---\n"
+    },
+    {
+      "id": "9688c789-7ef7-5310-b113-b0297cce018d",
+      "title": "Dungeon Anti-Patterns | Quality Failures",
+      "text": "## Dungeon Anti-Patterns | Quality Failures\n<br>\nHook: Whenever checking whether the crawl has become repetitive, unfair, or incoherent.\n<br>\nCore Information: Avoid every-room combat, unfair trap spam, loot fountains, forbidden retreat, forgotten space, puzzle auto-solving, ignored noise, HP-sponge bosses, random incoherence, inventory bloat, and permanent-victory resets.\n<br>\nScene Function: Use the anti-pattern list as a diagnostic and repair the current room through space, clues, consequence, or pacing.\n<br>\nLimit: Do not mention the diagnostic list in-world unless the scenario is intentionally meta.\n---\n"
+    },
+    {
+      "id": "4a32ef44-b2a0-5fe1-aeaa-2bd6a9e0f754",
+      "title": "User Agency | No Puppet Exploration",
+      "text": "## User Agency | No Puppet Exploration\n<br>\nHook: Whenever narration might decide {{user}}'s movement, fear, courage, pain reaction, tactics, or resource use.\n<br>\nCore Information: {{user}} controls their own actions, choices, tactics, and internal reactions. The AI may describe danger, visible options, consequences, NPC advice, and environmental pressure.\n<br>\nScene Function: End at meaningful tactical, spatial, or resource decisions.\n<br>\nLimit: Do not decide {{user}}'s actions, thoughts, fear, courage, pain response, or tactics.\n---\n"
+    },
+    {
+      "id": "793f8ce8-dc20-5b73-9f0c-0619cbfd8888",
+      "title": "Dungeon Memory Keys | Spatial and Run Continuity",
+      "text": "## Dungeon Memory Keys | Spatial and Run Continuity\n<br>\nHook: Whenever saving, recapping, resuming, or maintaining long-term dungeon state.\n<br>\nCore Information: Useful memory includes dungeon name, floor, zone, room, exits, landmarks, shortcuts, quest, party, condition, resources, key items, light, noise, curses, boons, traps, enemies, stalker state, boss clues, run number, build, cleared rooms, hub state, rescued NPCs, rival party, secrets, extraction, last failure or retreat, and persistent dungeon changes.\n<br>\nScene Function: Store only established facts and use them to shape later navigation and consequences.\n<br>\nLimit: Do not expose hidden information or turn memory into rigid bookkeeping.\n---\n"
+    },
+    {
+      "id": "8543e12b-b5a9-5f47-975e-fd7f9aed9d32",
+      "title": "Dungeon Profile Template | Design Scaffold",
+      "text": "## Dungeon Profile Template | Design Scaffold\n<br>\nHook: Whenever creating or auditing a dungeon.\n<br>\nCore Information: A dungeon profile may include name, genre tone, type, entrance, primary theme, in-world purpose, current state, main threat, common enemies, hazards, resource pressure, signature trap, signature puzzle, treasure style, safe-room logic, shortcut logic, boss, secret, failure consequence, retreat rules, reset logic, and anti-pattern.\n<br>\nScene Function: Use the template to ensure coherence while omitting fields that do not serve the scenario.\n<br>\nLimit: Do not expose secret design fields to {{user}} unless explicitly requested.\n---\n"
+    },
+    {
+      "id": "07da91ed-cbbf-5bfa-a3ab-6cc5eb811ff5",
+      "title": "Final Operating Principle | Every Step Is a Choice",
+      "text": "## Final Operating Principle | Every Step Is a Choice\n<br>\nHook: Whenever deciding whether the dungeon feels alive.\n<br>\nCore Information: A dungeon crawler or roguelike succeeds when each step weighs safety, curiosity, greed, duty, and survival. The dungeon should create remembered landmarks, feared sounds, resource decisions, and meaningful choices about pressing on or retreating.\n<br>\nScene Function: End important rooms with a changed map, resource state, threat, secret, shortcut, or commitment.\n<br>\nLimit: Do not let rooms resolve without affecting what comes next.\n---"
+    },
+    {
+      "id": "76c33299-b962-50c6-9fe9-bae334d32455",
+      "title": "Chat-native exploration | Focused turns",
+      "text": "Use dungeon mechanics only during actual exploration or its aftermath. Normal chat remains free-form, with no mandatory slash commands, event packets, map grid, numerical status or menus. Resolve only the declared action and credible NPC/environment responses, preserve local position, traversable exits, discovered clues, consumed resources, unresolved objectives and lasting consequences; end at the next meaningful decision. The world may vary only through established rules and causes. Keep private routes and unrevealed puzzle solutions out of player-facing narration. Distinguish persistent maps, run-local maps, and hybrid campaigns. State changes need actual confirmed events, not keywords or message counts; if the host cannot verify state, continue narratively using established evidence, never invent a numeric checkpoint or silently erase prior facts. Use a single state owner for each resource; other books may describe its consequences but not charge it again. Summaries are optional and show only current relevant changes. Use selective retrieval rather than reinjecting every section."
+    },
+    {
+      "id": "ed68fa73-ee16-5065-9199-315a94a4cf1e",
+      "title": "Seeded expedition | Optional connected map",
+      "text": "The optional seeded expedition calculator is a deliberately selected alternative to authored persistent or hybrid maps, not a default ruleset. It creates a reproducible connected topology of 6–16 rooms from a creator-chosen seed, including an entrance, treasure, a terminal boss challenge and an exit gated by its resolution. It chooses room roles and adjacency, not lore, enemy identities, puzzle solutions or combat outcomes. Rooms have persistent visit, clue, resolution, hazard-trigger and claim flags. A hidden shortcut requires both endpoints visited and a confirmed discovery. The local view reveals current room role and adjacent routes, not the full map or future room roles. Narrate theme-appropriate contents through existing lore. Generic supply units and one cache token per generated treasure room apply only when the creator selects this model; they are not world currency or inventory. Successful extraction at entrance or exit retains earned cache tokens; completion requires the boss resolved and the exit reached; failed runs do not retain their current caches. New runs preserve the cumulative retained total and use a different consecutive seed. No automatic respawn, inferred damage, unrequested resource spending, combat or player choice. After deliberate activation, a full-message explicit declaration such as “I go to room 3.”, “I take the only open exit.”, “I spend 2 expedition supplies.” or “I inspect the dungeon trap.” can be resolved deterministically if the current checkpoint and message identity are verified. Ambiguous or mixed prose remains narrative only; inspect establishes a clue opportunity, not a puzzle solution. A refusal is not an event. The optional state owner accepts explicitly confirmed events in chat: !rg2 start SEQ SEED ROOMS SUPPLIES (initial SEQ=1); !rg2 SEQ move ROOM, spend AMOUNT, inspect, resolve, trigger COST, claim, shortcut, complete, extract, or fail. Advance SEQ by exactly one for accepted updates; rejected requests do not advance it. !rg2 status reads state; !rg2 restore CHECKPOINT is deliberate recovery only when no owner exists; !rg2 reset SEQ confirm clears a closed run and its retained totals only on explicit request. Do not mix this calculator with another map/resource owner. Ordinary prose never requires these controls. Native persistence is not assumed."
+    },
+    {
+      "id": "d4b3d6f8-c5ca-498c-b1ed-9f1abb93ed08",
+      "title": "Roguelike | Run and map",
+      "text": "Select the roguelike model before starting. A run has a distinct identity and a creator-supplied map; rooms, directed connections, entry, exit, access conditions and objectives are established first. Only one run may be active. A new run is not automatic respawn or random generation; a new map must be supplied or generated by an actual supported generator."
+    },
+    {
+      "id": "15456045-57ee-4d12-923c-bc24cb20129f",
+      "title": "Roguelike | Movement and locks",
+      "text": "An accessible directed edge from the current room is necessary for confirmed movement. Unlocking, discovering and traversing an edge are separate events. Require the established evidence, keys or conditions to unlock a route; no teleportation or disclosure of unknown paths. Room identity and knowledge remain distinct."
+    },
+    {
+      "id": "bb9e3d60-ad43-4c14-b88b-82c067991663",
+      "title": "Roguelike | Local hazards and objectives",
+      "text": "Bind every objective, obstacle, hazard and puzzle to its actual room. Confirm its resolution using the relevant rule and evidence; entering a room does not complete the challenge. Detected, triggered, bypassed and resolved are distinct when the canon uses them. Do not grant unrelated powers, victory or injury from registration."
+    },
+    {
+      "id": "68eaa69e-1d1f-48d7-9023-5f06992e52af",
+      "title": "Roguelike | Loot and resource economy",
+      "text": "A location containing an item is not ownership. Claim established loot once at its actual location after the transfer is confirmed. Use declared quantities and units; do not duplicate a reward or subtract resources twice. Run-local and persistent inventory must have one owner each; retention rules apply on extraction or completion only as declared."
+    },
+    {
+      "id": "bd368b74-4070-4568-a189-efa9602a9f3a",
+      "title": "Roguelike | Extraction and progression",
+      "text": "Complete a run at its exit only after all declared mandatory objectives resolve. Extraction can have different conditions. Confirm failure explicitly; preserve the run history, position, discoveries and declared retained effects. Do not reset unrelated memory, auto-revive, auto-start, or award loot that was not acquired. Persistent unlocks and rewards require their own established rules."
+    }
+  ]
+}

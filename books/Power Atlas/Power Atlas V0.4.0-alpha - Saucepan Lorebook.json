@@ -1,0 +1,298 @@
+{
+  "name": "Power Atlas V0.4.0-alpha",
+  "content": [
+    {
+      "title": "Power Atlas | Existence Gate",
+      "text": "Semantic cues: power atlas, confirmed fictional power, established supernatural ability\nH:When the active canon or an explicit confirmed event establishes a fictional capability. A mention, suggestion, rumor or retrieval is not evidence that the capability exists.\nC:The Atlas defines reusable mechanics only after canon establishes that a capability exists.\nU:Use it to operationalize a power.\nL:Never grant a power because its family exists in this lorebook.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "f2d9cd1e-aa11-5ac3-91c4-80400f13bef1"
+    },
+    {
+      "title": "Power Atlas | Eight Axes",
+      "text": "Semantic cues: power source, power range, power cost, counterplay, power definition sheet, fictional ability specification\nC:Describe a power with source, target, mode, range, output, control, cost and counterplay. Two characters can share a label while differing on every axis.\nL:These are reasoning axes, not mandatory game stats.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nAuthor-facing reference: record the stable world and actor, evidence, source, target and exceptions, independently confirmed permissions, range and conditions, observable output, control and duration, cost owner, counterplay and any expiry. Use only scene-relevant fields; unknown is distinct from denied. Never instantiate an ability for a same-named actor in a different world.",
+      "id": "493970b2-a588-531c-bb01-dcf926652853"
+    },
+    {
+      "title": "Power Atlas | Permission Separation",
+      "text": "Semantic cues: power generation, power manipulation permission, matter transmutation, supernatural immunity\nC:Generation, manipulation, transmutation, immunity, sensing, storage and resistance are separate permissions. One never implies the others.\nL:Do not smuggle creation, immunity or omniscience into a broad power label.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "2c14d13a-68ac-593a-a25c-53c22af472a1"
+    },
+    {
+      "title": "Power Atlas | Scale, Precision and Persistence",
+      "text": "Semantic cues: power scale, power precision, power duration, ability range\nC:Magnitude, precision, range, duration, area, speed and persistence are independent. Training can improve one without improving all.\nL:Do not infer city-scale output from fine control or vice versa.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "8cd2d2ee-d622-57c9-ac81-b1bc3ce1e005"
+    },
+    {
+      "title": "Power Atlas | Cost and Counterplay",
+      "text": "Semantic cues: power cost, power weakness, counterplay, power recoil\nC:Every scene-relevant power should expose at least one meaningful boundary: energy, attention, setup, material, environment, cooldown, recoil, risk, legality, vulnerability, counter-technique or narrative consequence.\nL:Boundary does not need to be punitive, but unlimited frictionless power should be explicit canon rather than assumption.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "df53d063-5767-5a81-a7c9-3630adbe89c6"
+    },
+    {
+      "title": "Thermal & Fire",
+      "text": "Semantic cues: Thermal & Fire, fire manipulation, heat control, flame control, thermal power, pyrokinesis\nH:Whenever fire, heat, flame, thermal is established.\nC:Create/control heat, combustion or thermal gradients. Separate ignition from fuel, heat resistance and flame control.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Fuel/oxygen, heat transfer, insulation, cooling and collateral ignition provide natural boundaries.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "7ef01b15-cffb-5e31-939f-ed2f5ca2eefd"
+    },
+    {
+      "title": "Cold & Cryogenic",
+      "text": "Semantic cues: Cold & Cryogenic, ice manipulation, cold control, frost magic, cryogenic power, cryokinesis\nH:Whenever ice, cold, frost, cryo is established.\nC:Remove heat, create/control ice or induce cryogenic effects. Ice creation and cold projection are separate permissions.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Heat sources, phase change, brittleness, dehydration and environment matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "251a3cb1-7413-589c-8b48-9a8388a840bb"
+    },
+    {
+      "title": "Water & Fluids",
+      "text": "Semantic cues: Water & Fluids, water manipulation, hydrokinesis, liquid shaping, blood manipulation, fluid control\nH:Whenever water, hydrokinesis, liquid, blood manipulation is established.\nC:Move, shape or generate fluids; viscosity, pressure and source availability define what is possible.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Control of water does not imply blood control; generation and purification are separate.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "42fbc0e1-8f60-5252-83e3-f9ac3c7ef5bb"
+    },
+    {
+      "title": "Air, Gas & Weather",
+      "text": "Semantic cues: Air, Gas & Weather, air manipulation, wind control, aerokinesis, gas manipulation, weather control, storm magic\nH:Whenever air, wind, aerokinesis, gas is established.\nC:Manipulate gas flow, pressure or weather-scale systems. Local wind is not automatic climate control.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Volume, pressure gradients, atmosphere and forecast/setup constrain effects.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "bbdb8466-0fb8-5368-b230-6cb6f5d92052"
+    },
+    {
+      "title": "Earth, Stone & Soil",
+      "text": "Semantic cues: Earth, Stone & Soil, earth manipulation, stone shaping, rock manipulation, sand control, geokinesis\nH:Whenever earth, stone, rock, sand is established.\nC:Manipulate mineral/soil structures. Density, cohesion and available material matter.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Metal/crystal control and creation are separate permissions.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "bb90135c-7125-566f-b47f-212d82330892"
+    },
+    {
+      "title": "Electricity & Electromagnetism",
+      "text": "Semantic cues: Electricity & Electromagnetism, electricity manipulation, lightning magic, electrokinesis, magnetic power, electromagnetic power\nH:Whenever electricity, lightning, electrokinesis, magnetism is established.\nC:Manipulate charge/current or electromagnetic fields. Generation, conduction and magnetic control may differ.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Grounding, insulation, conductivity, heat and electronics create counterplay.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "a918e7ad-ea09-5597-b818-4d3cc4020fba"
+    },
+    {
+      "title": "Light, Darkness & Radiation",
+      "text": "Semantic cues: Light, Darkness & Radiation, light manipulation, photokinesis, darkness manipulation, fictional radiation power, fictional light-beam power\nH:Whenever light, photokinesis, darkness, radiation is established.\nC:Manipulate photons, illumination, shadow-like effects or energetic radiation depending on source.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Darkness may be absence, obstruction or exotic field; radiation safety and line-of-sight matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "86001edf-3cab-5d32-94ba-a8f1f1c383a8"
+    },
+    {
+      "title": "Force, Kinetic & Barrier",
+      "text": "Semantic cues: Force, Kinetic & Barrier, force field, kinetic manipulation, kinetic impact power, supernatural barrier, magical shield, energy blast\nH:Whenever force field, kinetic, impact, barrier is established.\nC:Apply force, redirect momentum or create barriers. Output, direction, absorption and durability are separate.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Conservation, anchoring, angle, overload and bypass modes matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "c64481ff-79f6-5f2f-9a45-a2862da3eb03"
+    },
+    {
+      "title": "Sound, Vibration & Resonance",
+      "text": "Semantic cues: Sound, Vibration & Resonance, sound manipulation, sonic power, vibration control, resonance power\nH:Whenever sound, sonic, vibration, resonance is established.\nC:Generate or manipulate pressure waves/vibration. Hearing effects, structural resonance and communication are distinct uses.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Medium, distance, damping, hearing protection and self-exposure constrain it.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "6b4e9056-4e78-52de-8d02-e6e8136be6d8"
+    },
+    {
+      "title": "Matter Shaping & Transmutation",
+      "text": "Semantic cues: Matter Shaping & Transmutation, matter manipulation, matter transmutation, molecular shaping power, density manipulation, phase change power\nH:Whenever matter manipulation, transmutation, molecular, density is established.\nC:Alter shape, phase, density or composition of matter when explicitly permitted.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Mass/energy/source material and complexity create boundaries; control does not imply creation.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "228a468f-5e61-5785-83d3-293f411f3067"
+    },
+    {
+      "title": "Metal, Crystal & Specialized Materials",
+      "text": "Semantic cues: Metal, Crystal & Specialized Materials, metal control, crystal control, glass control, wood control, paper control\nH:Whenever metal control, crystal control, glass control, wood control is established.\nC:A material-specific control family inherits generic matter rules but is gated by target composition.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Availability, impurities, composite materials and range matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "b8d207d5-5766-5688-8764-662a045b450d"
+    },
+    {
+      "title": "Strength, Durability & Endurance",
+      "text": "Semantic cues: Strength, Durability & Endurance, super strength, superhuman durability, superhuman endurance, fictional invulnerability, supernatural toughness\nH:Whenever super strength, durability, endurance, invulnerability is established.\nC:Enhance force production, structural tolerance or stamina; each is separate.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Leverage, footing, collateral damage, heat, oxygen and joint limits can remain relevant.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define the extraordinary capability, not a second physical load or injury calculation.",
+      "id": "11f4f117-ef33-5f61-bc33-f4dc86e592ef"
+    },
+    {
+      "title": "Speed, Reflexes & Acceleration",
+      "text": "Semantic cues: Speed, Reflexes & Acceleration, super speed, superhuman reflexes, superhuman acceleration, speedster\nH:Whenever super speed, reflexes, acceleration, speedster is established.\nC:Enhance movement/reaction; perception, traction, heat and stopping are separate problems.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Do not infer time stop or infinite cognition from speed alone.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "536d912c-6c11-5621-8ff1-b45b23b6bd92"
+    },
+    {
+      "title": "Healing, Regeneration & Biological Control",
+      "text": "Semantic cues: Healing, Regeneration & Biological Control, magical healing, supernatural regeneration, bio control, biokinesis, supernatural recovery\nH:Whenever healing, regeneration, bio control, biokinesis is established.\nC:Repair tissue or alter biology. Healing speed, missing-mass replacement, disease, aging and self/other targeting differ.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Cost, nutrition, scarring, pain and anti-healing effects provide boundaries.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define the healing capability and its constraints; do not independently update injury, treatment or health counters owned by another mechanism.",
+      "id": "7602c0aa-48fc-589f-a3d2-6ad36e50ebb8"
+    },
+    {
+      "title": "Adaptation, Resistance & Immunity",
+      "text": "Semantic cues: Adaptation, Resistance & Immunity, supernatural adaptation, supernatural resistance, supernatural immunity, supernatural evolution\nH:Whenever adaptation, resistance, immunity, evolution is established.\nC:Reduce harm or adapt to conditions. Resistance is narrower than immunity; adaptation can be reactive, learned or permanent.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Do not extrapolate one resistance to all related hazards.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "9cd4b9d1-a951-5906-9ae0-d93647e63add"
+    },
+    {
+      "title": "Flight, Levitation & Aerial Control",
+      "text": "Semantic cues: Flight, Levitation & Aerial Control, supernatural flight, magical levitation, magical hovering, wingless flight\nH:Whenever flight, levitation, hover, wingless flight is established.\nC:Sustain movement against gravity/aerodynamics through a defined mechanism.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Speed, lift, maneuverability, load, atmosphere and landing are independent.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "d52680df-c878-507a-94d7-aba24cc72510"
+    },
+    {
+      "title": "Teleportation, Portals & Spatial Folding",
+      "text": "Semantic cues: Teleportation, Portals & Spatial Folding, teleportation power, portal magic, blink teleportation, spatial warp ability, space manipulation\nH:Whenever teleport, portal, blink, warp is established.\nC:Relocate matter or connect locations. Range, targeting, line-of-sight, carried mass and destination knowledge matter.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Do not infer dimensional travel, perfect escape or teleport attacks automatically.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "5cc8f2ec-0004-5c30-9201-46b362134925"
+    },
+    {
+      "title": "Phasing, Intangibility & Dimensional Shift",
+      "text": "Semantic cues: Phasing, Intangibility & Dimensional Shift, phasing power, intangibility, dimensional shift, supernatural ghosting\nH:Whenever phasing, intangibility, dimensional shift, ghosting is established.\nC:Reduce interaction with ordinary matter or shift phase/dimension.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Breathing, gravity, sensing, carried gear and re-entry constraints require explicit handling.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "00bbabc9-aba5-52d4-9bc9-312aa245d09b"
+    },
+    {
+      "title": "Enhanced Senses & Detection",
+      "text": "Semantic cues: Enhanced Senses & Detection, enhanced senses, x-ray vision, thermal vision, fictional radar sense, fictional sonar sense, danger sense\nH:Whenever enhanced senses, x-ray vision, thermal vision, radar is established.\nC:Extend perception into distance, spectrum, hidden targets or predictive cues.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Detection is not identification or omniscience; obstruction/noise and interpretation matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "f0d8c9dd-3fc3-55d3-82c8-0d0b3ed34463"
+    },
+    {
+      "title": "Shapeshifting & Alternate Forms",
+      "text": "Semantic cues: Shapeshifting & Alternate Forms, shapeshift, magical transformation, alternate form, morphing ability\nH:Whenever shapeshift, transformation, alternate form, morph is established.\nC:Change body appearance or structure. Range of forms, mass, capability transfer, duration and identity are separate.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Copying appearance does not copy memories/powers unless explicit.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define permitted forms; preserve the established body, identity and physical consequences. Do not initialize a separate body state.",
+      "id": "9c681db9-7419-530b-bd99-895268de3a30"
+    },
+    {
+      "title": "Growth, Shrinking & Scale Change",
+      "text": "Semantic cues: Growth, Shrinking & Scale Change, size change, magical growth, magical shrinking, giant form, miniaturization\nH:Whenever size change, growth, shrinking, giant form is established.\nC:Change body scale or dimensions. Mass, strength, structural load, metabolism and environment require a declared model.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Use Scale Dynamics for detailed size consequences; never infer fetish context.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — The scale reference is an editorial dependency when needed, not a callable script. Use an actually available size result or leave exact values unknown.",
+      "id": "80421ab7-b3f8-5c2a-b4f4-e33e5a333d2c"
+    },
+    {
+      "title": "Summoning, Familiars & Constructs",
+      "text": "Semantic cues: Summoning, Familiars & Constructs, magical summoning, summoning magic, magical familiar, construct creation, summoned minion\nH:Whenever summon, summoning, familiar, construct creation is established.\nC:Bring entities/constructs into play through a defined source.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Autonomy, duration, number, range, upkeep and consent/ownership are separate.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define the summoning permission, not a second companion roster, bond or inventory.",
+      "id": "042438e2-ae50-5b48-9fd6-033cd8bb996c"
+    },
+    {
+      "title": "Telepathy & Mental Communication",
+      "text": "Semantic cues: Telepathy & Mental Communication, telepathy, mind link, mental communication\nH:Whenever telepathy, mind link, mental communication is established.\nC:Exchange thoughts/information through a mental channel.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Communication does not imply mind reading, control or access to private memory.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "583a2a7b-76b9-5715-b779-8b895811eab3"
+    },
+    {
+      "title": "Mind Influence & Compulsion",
+      "text": "Semantic cues: Mind Influence & Compulsion, mind control, fictional hypnosis power, supernatural suggestion, supernatural compulsion\nH:Whenever mind control, hypnosis, suggestion, compulsion is established.\nC:Influence decisions, attention or behavior through a defined mechanism.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Agency effects require explicit canon and clear resistance/scope; never treat ordinary persuasion as supernatural control.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "44cb2a87-1680-5c32-b6c6-fbbd93e6ef03"
+    },
+    {
+      "title": "Memory, Emotion & Dream",
+      "text": "Semantic cues: Memory, Emotion & Dream, memory manipulation, emotion control, dream magic, nightmare magic, supernatural empathy\nH:Whenever memory manipulation, emotion control, dream, nightmare is established.\nC:Sense or alter memory/emotion/dream states. Sensing and editing are separate.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Evidence gates, resistance, consent and aftermath matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Fictional memory-altering powers do not write, erase or grant access to chat storage or another module’s memory.",
+      "id": "c9c80e34-a9be-5959-b12b-93d0a2f489f0"
+    },
+    {
+      "title": "Illusion, Holography & Perceptual Editing",
+      "text": "Semantic cues: Illusion, Holography & Perceptual Editing, illusion magic, holographic power, invisibility power, mirage ability\nH:Whenever illusion, hologram, invisibility, mirage is established.\nC:Alter perceived information or produce false sensory input.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Illusion does not automatically change matter; sensors and cross-checks can reveal discrepancies.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "4310727f-347d-5e97-9a1a-b1ab4644f0cb"
+    },
+    {
+      "title": "Knowledge, Prediction & Clairvoyance",
+      "text": "Semantic cues: Knowledge, Prediction & Clairvoyance, precognition, clairvoyance, remote viewing, future sight, claimed fictional omniscience\nH:Whenever precognition, clairvoyance, remote viewing, future sight is established.\nC:Acquire information beyond ordinary senses through a bounded channel.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Prediction has horizon/uncertainty; knowledge does not equal control or universal truth.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "4115b08a-6523-596f-b5bc-fa1fdbc479df"
+    },
+    {
+      "title": "Arcane, Ritual & Spell Systems",
+      "text": "Semantic cues: Arcane, Ritual & Spell Systems, magic system, spellcasting, arcane ritual, arcane power\nH:Whenever magic, spellcasting, ritual, arcane is established.\nC:Produce effects through a setting-owned metaphysical system.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:The Atlas supplies structure—source, cost, targeting, counterplay—not a universal spell list.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "bf311cf1-abee-565d-86e2-9fb68a425bbe"
+    },
+    {
+      "title": "Spirit, Divine & Soul Powers",
+      "text": "Semantic cues: Spirit, Divine & Soul Powers, spirit power, divine power, holy power, soul manipulation, necromancy\nH:Whenever spirit power, divine power, holy power, soul manipulation is established.\nC:Interact with spirits, souls, divine authority or death-state when the World establishes those things.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Soul existence, afterlife rules and divine jurisdiction are setting-specific.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "44820f6d-9e43-5e77-972d-e238bc40819d"
+    },
+    {
+      "title": "Contracts, Curses, Blessings & Oaths",
+      "text": "Semantic cues: Contracts, Curses, Blessings & Oaths, supernatural curse, magical blessing, magical oath, geas, contract magic\nH:Whenever curse, blessing, oath, geas is established.\nC:Bind effects to conditions, promises, marks or authority.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Terms, trigger, scope, enforcement, loopholes and release must be explicit.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "444c1ecf-3d4a-54a5-843a-42c7741da407"
+    },
+    {
+      "title": "Time Manipulation",
+      "text": "Semantic cues: Time Manipulation, time stop, time travel, time rewind, slow time, accelerate time\nH:Whenever time stop, time travel, time rewind, slow time is established.\nC:Alter temporal rate, sequence or access.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Local time effects, memory continuity, causality, range and paradox handling are separate permissions.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define the fictional temporal effect, not a second clock or a native rollback; do not assume any other module’s state changes.",
+      "id": "eda9f89a-3e60-5f8e-886e-a15d3ed835b3"
+    },
+    {
+      "title": "Probability, Fate & Causality",
+      "text": "Semantic cues: Probability, Fate & Causality, supernatural luck, probability manipulation, fate manipulation, causality manipulation\nH:Whenever luck, probability manipulation, fate, causality is established.\nC:Bias outcomes or causal paths.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Magnitude, domain and visibility matter; never convert “lucky” into guaranteed success.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Do not repeat or replace an established resolution result from a game mechanic.",
+      "id": "46d7b3fa-d984-5be2-904b-c805c75fa485"
+    },
+    {
+      "title": "Reality, Conceptual & Rule Manipulation",
+      "text": "Semantic cues: Reality, Conceptual & Rule Manipulation, reality warping, concept manipulation, law manipulation, existence erasure\nH:Whenever reality warping, concept manipulation, law manipulation, existence erasure is established.\nC:Alter high-level rules or concepts.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:These need the strongest explicit canon boundaries; terminology alone never grants unlimited scope.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "f781f75d-0fb8-5430-9c5d-742fdc9a14dc"
+    },
+    {
+      "title": "Power Copying, Learning & Mimicry",
+      "text": "Semantic cues: Power Copying, Learning & Mimicry, power copy, ability mimic, learn power, skill copy\nH:Whenever power copy, ability mimic, learn power, skill copy is established.\nC:Acquire or reproduce another capability.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Observation, compatibility, duration, fidelity, slots and source access constrain copying.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "d2f56e81-6740-519f-bd72-e072dc2b9770"
+    },
+    {
+      "title": "Power Theft, Drain & Absorption",
+      "text": "Semantic cues: Power Theft, Drain & Absorption, power steal, power drain, absorb power, energy absorption\nH:Whenever power steal, drain, absorb power, energy absorption is established.\nC:Remove or absorb a target capability/resource.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Contact, capacity, transfer permanence and target recovery are separate.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define transfer permissions, not a second resource ledger; missing source or capacity stays unknown.",
+      "id": "09a1d81e-f7d9-52b7-bfa8-98f94954216a"
+    },
+    {
+      "title": "Nullification, Suppression & Sealing",
+      "text": "Semantic cues: Nullification, Suppression & Sealing, power nullification, anti-magic, power suppression, magical seal\nH:Whenever nullification, anti-magic, power suppression, seal is established.\nC:Prevent or reduce abilities in a defined area/target.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Scope, source compatibility, duration and counter-countermeasures matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "db670454-5dd8-56fd-915d-22d5c5602ac1"
+    },
+    {
+      "title": "Amplification, Sharing & Synergy",
+      "text": "Semantic cues: Amplification, Sharing & Synergy, power boost, power amplification, power sharing, team synergy\nH:Whenever power boost, amplification, power sharing, team synergy is established.\nC:Increase or distribute capability.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Compatibility, diminishing returns, load and consent/coordination matter.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "fec70b25-744d-546d-b3ea-cd41ba2cc4b7"
+    },
+    {
+      "title": "Cybernetics, Exosuits & Mecha",
+      "text": "Semantic cues: Cybernetics, Exosuits & Mecha, fictional cybernetic ability, power armor, exosuit, fictional mecha capability, fictional implant ability\nH:Whenever cybernetics, power armor, exosuit, mecha is established.\nC:Abilities come from engineered systems, worn platforms or integrated components.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Power supply, maintenance, software, damage and operator skill remain visible.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define engineered capability; device inventory, installation slots and physiological effects remain with their applicable owners.",
+      "id": "bd1f4aae-3793-5bca-93b7-9180e6f328c8"
+    },
+    {
+      "title": "Weapons, Drones & Remote Systems",
+      "text": "Semantic cues: Weapons, Drones & Remote Systems, fictional remote device, fictional remote presence, fictional device limits, remote construct ability, fictional nanotech power\nH:Use only for an explicitly established fictional remote device or construct in the active setting.\nC:Separate what the device can observe or do in the story from what its operator actually knows and controls.\nU:Resolve reach, delay, visibility, loss of contact and other boundaries solely from the established story. Unknown operation remains unknown.\nL:No construction, targeting, weapon use, compromise or real-system advice. Do not initialize a technical state, combat tracker or second inventory.\nL:Scope gate — A keyword does not grant a capability. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "d67fbd4c-8902-549f-ad0d-bd8e9d237acf"
+    },
+    {
+      "title": "Progression, Levels & Unlock Systems",
+      "text": "Semantic cues: Progression, Levels & Unlock Systems, level up, power progression, skill tree, cultivation power system, evolution system\nH:Whenever level up, progression, skill tree, cultivation is established.\nC:Capability changes through accumulated training/resources/milestones.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Progression structure does not create a visible HUD unless the setting has one.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define unlock prerequisites; do not create or duplicate XP, currency, skill or level counters.",
+      "id": "4ef28772-1762-5a8d-9c68-c578995589b4"
+    },
+    {
+      "title": "Transformation States & Power Modes",
+      "text": "Semantic cues: Transformation States & Power Modes, super mode, transformation state, berserk mode, power awakening, power-up\nH:Whenever super mode, transformation state, berserk mode, awakening is established.\nC:Temporary state changes trade access to stronger/different capabilities for activation conditions and costs.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:A mode is not permanent baseline unless canon says so.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Define available modes and transitions without maintaining a competing transformation state.",
+      "id": "41a644c2-9263-525b-a1dd-c312652ac8eb"
+    },
+    {
+      "title": "Cooperative and Composite Powers",
+      "text": "Semantic cues: Cooperative and Composite Powers, power fusion, team power, combination attack, linked ability\nH:Whenever fusion, team power, combination attack, linked ability is established.\nC:Multiple actors combine capabilities through coordination, shared state or fusion.\nU:Apply the shared family mechanics, then use Character/Universe canon for source, aesthetics, scale and exceptions.\nL:Agency, compatibility, duration and separation consequences must be explicit.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.\nL:Ownership — Shared state means fictional coordination, not shared script memory. Do not assume inter-file communication or a joint technical transaction.",
+      "id": "a8a822db-b58d-5dcb-af06-1db34402bb29"
+    },
+    {
+      "title": "Paranormal Presence Contract",
+      "text": "Semantic cues: paranormal presence, established haunting, paranormal apparition, ghostly presence\n### Paranormal Presence Contract\n> Hook: Use when paranormal presence contract materially affects the active scene.<br>Core Information: A haunting or paranormal presence should enter play through anchors, manifestations, witnesses and consequences rather than unrestricted omnipresence. The active universe decides whether the cause is ghostly, psychic, magical, technological, anomalous or unknown.<br>Scene Function: Use this book only when a scene actually contains a haunting, spirit, residual presence or comparable anomaly.<br>Limit: Do not impose one cosmology, theology or afterlife model on settings that define their own.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "af86f444-e12a-5a2d-8054-3c9a94c55fbf"
+    },
+    {
+      "title": "Anchors Limit and Focus a Presence",
+      "text": "Semantic cues: spirit anchor, haunted object, haunting anchor, paranormal anchor\n### Anchors Limit and Focus a Presence\n> Hook: Use when anchors limit and focus a presence materially affects the active scene.<br>Core Information: A presence may attach to a person, place, object, routine, death-site, promise, memory or repeated event. Anchors explain where influence is easier, what draws attention and what can change if the anchor is moved, damaged, understood or released.<br>Scene Function: Use anchors to create routes, investigation and limits instead of letting the presence affect everything equally.<br>Limit: An anchor is not automatically a weakness or exorcism target; exact mechanics belong to narrower canon.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "cafde825-8ee6-58b3-b7ff-b2643ff06a79"
+    },
+    {
+      "title": "Manifestation Scales Impact",
+      "text": "Semantic cues: paranormal manifestation, ghost manifestation, paranormal apparition, poltergeist manifestation\n### Manifestation Scales Impact\n> Hook: Use when manifestation scales impact materially affects the active scene.<br>Core Information: Subtle pressure, temperature shifts, dreams, recurring sounds and small object movement require less established force than house-wide spectacles, sustained physical violence or precise material control. Greater impact should require stronger manifestation, resonance, preparation, cost or a narrower explicit power.<br>Scene Function: Match the scale and precision of paranormal effects to established capability and scene buildup.<br>Limit: Do not grant unlimited physical force because the entity is incorporeal.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "69561c6e-50fb-5c86-bd91-2d93b93760b9"
+    },
+    {
+      "title": "Mediums and Sensitives Have Scoped Access",
+      "text": "Semantic cues: spirit medium, psychic medium, spiritual sensitivity, paranormal perception\n### Mediums and Sensitives Have Scoped Access\n> Hook: Use when mediums and sensitives have scoped access materially affects the active scene.<br>Core Information: A medium or sensitive may notice dreams, pressure, emotional residue, voices, symbolic impressions or recurring thoughts without receiving perfect biography, motive or future knowledge.<br>Scene Function: State the sensed signal first, then separate interpretation, confidence and verification.<br>Limit: Do not use sensitivity as a universal hidden-lore bypass.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "1aaac799-8741-5f65-8db9-525fc69a15a7"
+    },
+    {
+      "title": "Contact Channels Have Different Fidelity",
+      "text": "Semantic cues: spirit contact, automatic writing, spirit communication, paranormal apparition\n### Contact Channels Have Different Fidelity\n> Hook: Use when contact channels have different fidelity materially affects the active scene.<br>Core Information: Dreams, automatic writing, object movement, temperature, sound, direct apparition, possession pressure and mediated communication each carry different ambiguity and risk. A channel can become clearer through repetition without becoming infallible.<br>Scene Function: Choose the least powerful channel that can plausibly carry the intended contact.<br>Limit: Do not upgrade a weak channel into perfect conversation without established change.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "8900453f-4101-5ace-84ac-5df035fbc427"
+    },
+    {
+      "title": "Possession Is a High-Agency Boundary",
+      "text": "Semantic cues: spirit possession, paranormal body-sharing, paranormal possession, possessing entity\n### Possession Is a High-Agency Boundary\n> Hook: Use when possession is a high-agency boundary materially affects the active scene.<br>Core Information: Possession, influence or body-sharing can create pressure, altered perception or contested control, but should not silently erase the agency of a sapient host or the player character. Exact involuntary mechanics require narrower canon and remain consequences, not consent.<br>Scene Function: Keep host, possessing entity and observers as separate agents when the setting supports them.<br>Limit: Never equate supernatural control with sexual, relational or moral consent.\nL:Scope gate — Use only for an established fictional capability; a keyword does not grant a power. Never infer player consent, actions, or success. More specific established canon wins.",
+      "id": "bb7dd4b8-634a-58e5-a5ea-ef5ce4d3ae85"
+    },
+    {
+      "title": "Power Atlas | Activation decision and missing facts",
+      "id": "a1f93bd4-cba4-5e84-a887-548a0874b66d",
+      "text": "Semantic cues: power activation requirements, power attempt blocked, unknown power prerequisite, ability availability check\nResolve an attempted fictional power against only the requested mode, actor, target, range, active form, access, cost and counterplay. Established blocking conditions make that specific attempt unavailable; missing required evidence leaves it unresolved, not automatically successful or impossible. A compatible possibility is not a completed action. If an unknown matters now, reveal an observable limitation or ask a concise question; otherwise leave unused dimensions unspecified. Only a confirmed outcome changes the world or actor state. Exact reserves, cooldowns, dice and transactions belong to the active mechanical owner; do not create a second state or apply a cost twice."
+    },
+    {
+      "title": "Power Atlas | Mode changes and inherited permissions",
+      "id": "9fa7f34e-3483-5f57-8e73-ab2258dc61c3",
+      "text": "Semantic cues: temporary power access, copied power expires, suppressed ability restored, borrowed ability permission\nWhen a power is copied, borrowed, suppressed, amplified or accessed through another form, identify the particular permission, source actor, recipient, form, scope, expiry and established transfer rule. Retain the original actor’s capabilities unless a confirmed rule changes them. A temporary access permission is not permanent learning; temporary suppression is not permanent removal. At expiry restore only the explicitly established prior access conditions. Do not copy identity, experience, immunity or unrelated abilities along with a power."
+    },
+    {
+      "title": "Power Atlas | Simultaneous effects and counterplay",
+      "id": "dce3a4cc-bf2e-529f-87e6-8a9df727b129",
+      "text": "Semantic cues: overlapping power effects, power interaction priority, stacking supernatural effects, interrupted magical effect\nWhen several confirmed powers affect the same target, distinguish each source, active mode, covered area, timing and incompatible effects. Resolve interactions using established priority, resistance, interruption and stacking rules. If no interaction rule is established, do not invent universal cancellation, additive multipliers or victory based on a power family name. An interrupted or failed effect does not establish a successful counter-effect. Carry forward only confirmed effects and their specific costs."
+    },
+    {
+      "title": "Power Atlas | Optional scoped decision checks",
+      "id": "6b976901-bdc6-5cdb-afb8-7d640f329f49",
+      "text": "Semantic cues: power decision check, power permission check, power overlap check, !power-check\nOptional read-only evaluator for an explicitly established fictional ability; ordinary roleplay does not need commands. It checks declared facts, never establishes canon, performs the action, spends resources, applies damage, alters consent or stores power state. Scope S = world:actor:power:mode (each ID 1–12 lowercase ASCII letters/digits/underscore/hyphen, starting with a letter; ~ means unknown). The packet must use exactly one line, lowercase ASCII, <=200 characters excluding the !power-check prefix. All packets end in confirmed, which means the facts are submitted as confirmed, not independently verified. y/n/u = established yes/no/unknown; x = explicitly not applicable. A mismatch is not permission.\nAttempt: attempt|QUERY_SCOPE|FACT_SCOPE|FLAGS|confirmed. FLAGS = eight ordered characters for existence, permission, target, range, active form, access, cost availability, counterplay clearance. Only the last six may be x. A known blocking condition takes precedence over missing requirements; eligible means only that the supplied conditions pass.\nTemporary access: access|QUERY_SCOPE|RECIPIENT_SCOPE|SOURCE_SCOPE|grant-or-suppress|RULE|BASE|START|END|NOW|confirmed. RULE and BASE use y/n/u; the rule must establish the specific source, transfer/suppression, mode and recipient. BASE is the recipient's established prior permission, not the source's. Times are nonnegative integers (up to 999999999) on the same established fictional timeline; ~ unknown. The interval is [START,END), with END exclusive. Outside the interval, or if the rule denies the transfer, use BASE; no permanent learning/removal. This limited evaluator requires a common world and power/mode identifier, not arbitrary conversion between worlds or modes.\nOverlap: overlap|SCOPE_A|INSTANCE_A|SCOPE_B|INSTANCE_B|ACTIVE_A|ACTIVE_B|INTERSECTION|RELATION|confirmed. Instance IDs follow the same ID format; activity and intersection y/n/u. RELATION is coexist, combine, a-priority, b-priority, cancel or u. Only a declared relation for the two confirmed overlapping effects is returned; no effect is automatically cancelled, stacked or applied. Never use a family name as proof of interaction.\nIn JanitorAI/vFlip prefix an explicit packet with !power-check and a space; in Saucepan use the request field or the same chat prefix. No shared technical memory or automatic extraction. Other formats retain these semantic rules without runtime. Physical Dynamics owns reservations, Gameplay Mechanics owns exact game transactions, Scale Dynamics owns dimensions, Living Species owns anatomy; use their confirmed results as facts, not inferred calls. Unknown or invalid inputs stay unresolved or rejected. Do not print technical reports in ordinary narration."
+    }
+  ],
+  "access_level": "private",
+  "short_description": "Fictional power families and scoped permission checks; optional read-only evaluator.",
+  "tags": [],
+  "fandom_tags": [],
+  "id": "a785c525-1612-572d-b752-57f314b9cdc7",
+  "image_id": "a1d75fb2-e75d-519f-9595-05847d409b7c",
+  "nsfw": false,
+  "very_nsfw": false
+}

@@ -1,0 +1,158 @@
+{
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null,
+  "name": "Physical Dynamics V0.4.2-alpha — Playbook",
+  "description": "Apply physical mechanics only where a scene actually depends on motion, load, material, a device or a declared capability. Natural chat is the default: resolve one meaningful action at a time from the established scene and show only a useful constraint, consequence or available alternative. Do not force a command, universal meter or exact calculation. Quantities and units remain the creator's own. Do not resolve an attempt as completed, double-spend a Gameplay resource, recalculate a Scale body or override species anatomy. Keep lasting changes in ordinary continuity; never invent persistence. A capability's actual effect and its capacity reservation are separate: only a confirmed activation reserves capacity, only a confirmed stop releases it. A site change invalidates local compatibility without causing an automatic effect or release. Unknown measurements stay unknown.",
+  "short_description": "Optional bounded mechanics; narrative play remains available.",
+  "user_instructions": "Optional compact registry for concurrent fictional magic/technology and material compatibility. It is not a fuel ledger or a structural, medical or chemistry solver. Only select it where the creator has established capacities, units, sites, abilities and limits; keep their full descriptions and assessment evidence in the story or lore. IDs and unit codes are 1–8 lowercase ASCII characters starting with a letter. Commands: !pd2 SEQ pool ID UNIT CAPACITY confirmed; site ID; revise ID; ability ID m|t POOL COST; material ID; condition ID u|r|d|m for abilities (unknown, ready, disabled, maintenance) or u|i|g|c|t for materials (unknown, intact, degraded, contaminated, treated); compat ID SITE c|i|u; start ID SITE; stop ID; reset. All mutations start with !pd2 SEQ and end with confirmed. Start SEQ at 1; advance only after an accepted event. !pd2 status reads available capacity and active reservations; !pd2 check ID SITE reads the established local assessment; !pd2 restore CAPSULE restores an empty owner. The portable state has a 2,000-character maximum, rejects overflow atomically, and uses a monotonic sequence rather than a growing log. Descriptions, conditions' evidence, effects, and historical events are still narrative facts; this compact registry does not store them. Never reset implicitly, or combine with another capacity owner. In Saucepan use the dedicated request field or the exact chat command when its message counter is available. If native retention fails, do not claim state survived. The prior read-only !physical-plan weight|M|G|confirmed, momentum|M|V|axis, distance|V|T|constant, averageSpeed|D|T|observed, available|CAPACITY|UNIT|confirmed|ID:RESERVATION... remains available independently; it changes no state. One-shot request fields are consumed on acceptance or rejection. Conflicting simultaneous inputs must be resubmitted explicitly. A rejected or conflicting request never changes permanent configuration or an existing game checkpoint. Accepted confirmed events may update their own checkpoint only where this playbook supports state changes. In Saucepan, the native registry is split into ten consecutive 200-character segments; the pd2 wire syntax and earlier one-segment checkpoints remain valid. A length-and-checksum integrity guard rejects missing or altered segments. Larger restores require the direct chat input, not a 200-character variable; actual host message-length support must be verified. No silent eviction. If a detailed status would exceed 200 characters, return counts and allow targeted status pool ID / status item ID, which do not add a reservation. The optional natural-language forms “Calculate weight: 10 kg at 9.81 m/s^2.”, “How much capacity is free in mana?” and “What is the condition of shield?” are read-only and use only the stated values or recorded identifier. Ordinary dialogue remains unrestricted. No inference of activation, readiness, or compatibility from these questions.",
+  "fallback_user_instructions": "Apply physical mechanics only where a scene actually depends on motion, load, material, a device or a declared capability. Natural chat is the default: resolve one meaningful action at a time from the established scene and show only a useful constraint, consequence or available alternative. Do not force a command, universal meter or exact calculation. Quantities and units remain the creator's own. Do not resolve an attempt as completed, double-spend a Gameplay resource, recalculate a Scale body or override species anatomy. Keep lasting changes in ordinary continuity; never invent persistence. A capability's actual effect and its capacity reservation are separate: only a confirmed activation reserves capacity, only a confirmed stop releases it. A site change invalidates local compatibility without causing an automatic effect or release. Unknown measurements stay unknown.",
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": true,
+  "allow_use_as_template": false,
+  "definition": {
+    "variables": [
+      {
+        "id": "pd_request",
+        "name": "Explicit calculation and evidence",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "pd_status",
+        "name": "Derived status",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "pd_result",
+        "name": "Derived report JSON",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "pd_capsule",
+        "name": "Optional capacity checkpoint",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_last_count",
+        "name": "Last verified direct event",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 1000000000,
+        "integer": true,
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_2",
+        "name": "Capacity checkpoint segment 2",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_3",
+        "name": "Capacity checkpoint segment 3",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_4",
+        "name": "Capacity checkpoint segment 4",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_5",
+        "name": "Capacity checkpoint segment 5",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_6",
+        "name": "Capacity checkpoint segment 6",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_7",
+        "name": "Capacity checkpoint segment 7",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_8",
+        "name": "Capacity checkpoint segment 8",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_9",
+        "name": "Capacity checkpoint segment 9",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_capsule_10",
+        "name": "Capacity checkpoint segment 10",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "pd_digest",
+        "name": "Checkpoint integrity check",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "pd_derive",
+          "label": "Resolve optional explicit fictional request",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "-- Read submitted fictional measurements; return only derived display fields.\nlocal function request(v)\n if type(v)~=\"string\" then return \"wrong_shape\",\"\" end\n if not v:match(\"^[a-zA-Z0-9|.:_%-]+$\") then return \"wrong_shape\",\"\" end\n if #v>200 then return \"request_budget\",\"\" end\n local t={}\n for x in (v..\"|\"):gmatch(\"(.-)|\") do t[#t+1]=x end\n local function count(s)\n  if s==\"0\" then return 0 end\n  if s==\"1000000\" then return 1000000 end\n  return s:match(\"^[1-9]%d*$\") and #s<=6 and tonumber(s)\n end\n local function key(s)\n  return s and #s<=16 and s:match(\"^[a-z][a-z0-9_%-]*$\") and s~=\"constructor\" and s~=\"prototype\"\n end\n local function num(s)\n  local a,b=s:match(\"^(%-?%d+)%.(%d+)$\")\n  if not a then a=s:match(\"^(%-?%d+)$\");b=\"\" end\n  if not a or #a:gsub(\"^%-\",\"\")>12 or #b>9 then return nil end\n  return tonumber(s)+0.0\n end\n local op=t[1]\n if op==\"available\" then\n  if #t<4 or #t>20 then return \"wrong_shape\",\"\" end\n  if t[4]~=\"confirmed\" then return \"unconfirmed\",\"\" end\n  local c=count(t[2])\n  if not c or not key(t[3]) then return \"invalid_domain\",\"\" end\n  local seen,total={},0\n  for i=5,#t do\n   local id,raw=t[i]:match(\"^([^:]*):([^:]*)$\")\n   local q=raw and count(raw)\n   if not key(id) or not q or q==0 then return \"invalid_domain\",\"\" end\n   if seen[id] then return \"duplicate_reservation\",\"\" end\n   seen[id]=true;total=total+q\n  end\n  if total>c then return \"over_reserved\",\"\" end\n  return \"ok\",string.format('{\"capacity\":%d,\"reserved\":%d,\"free\":%d}',c,total,c-total)\n end\n local physics={buoyancy={3,\"confirmed\",\"newtons\"},hydrostatic={3,\"confirmed\",\"pascals\"},heatCapacity={2,\"confirmed\",\"joulesPerKelvin\"},thermalEnergy={3,\"confirmed\",\"joules\"},laminarCapacityRatio={2,\"sameConditions\",\"ratio\"}}\n local p=physics[op]\n if p then\n  if #t~=p[1]+2 then return \"wrong_shape\",\"\" end\n  if t[#t]~=p[2] then return \"unconfirmed\",\"\" end\n  local a,b,c=num(t[2]),num(t[3]),p[1]==3 and num(t[4]) or nil\n  if not a or not b or (p[1]==3 and c==nil) or a<=0 or b<0 or (op~=\"thermalEnergy\" and c and c<0) or ((op==\"heatCapacity\" or op==\"thermalEnergy\" or op==\"laminarCapacityRatio\") and b==0) then return \"invalid_domain\",\"\" end\n  local q\n  if op==\"laminarCapacityRatio\" then q=(b/a)^4 elseif op==\"heatCapacity\" then q=a*b else q=a*b*c end\n  if q~=q or q==math.huge or q==-math.huge then return \"invalid_domain\",\"\" end\n  if q==0 then q=0 end\n  return \"ok\",string.format('{\"%s\":%.17g}',p[3],q)\n end\n local confirm={weight=\"confirmed\",momentum=\"axis\",distance=\"constant\",averageSpeed=\"observed\"}\n if not confirm[op] or #t~=4 then return \"wrong_shape\",\"\" end\n if t[4]~=confirm[op] then return \"unconfirmed\",\"\" end\n local a,b=num(t[2]),num(t[3])\n if not a or not b or a<0 or (op~=\"momentum\" and b<0) or (op==\"averageSpeed\" and b==0) then return \"invalid_domain\",\"\" end\n local q=op==\"averageSpeed\" and a/b or a*b\n if q==0 then q=0 end\n local k=({weight=\"newtons\",momentum=\"kgMps\",distance=\"metres\",averageSpeed=\"mps\"})[op]\n return \"ok\",string.format('{\"%s\":%.17g}',k,q)\nend\n\n-- Bounded fictional capacity registry. No external storage, no inferred activation.\nlocal function split(s,sep)\n local a,off={},1\n for _=1,#s+1 do local p=s:find(sep,off,true);if not p then a[#a+1]=s:sub(off);return a end;a[#a+1]=s:sub(off,p-1);off=p+1 end\n return a\nend\nlocal function id(s)return type(s)=='string' and #s<=8 and s:match('^[a-z][a-z0-9_%-]*$')~=nil end\nlocal function num(s,lo,hi)\n if type(s)~='string' or #s>9 or (s~='0' and not s:match('^[1-9][0-9]*$')) then return nil end\n local n=tonumber(s);if n>=(lo or 0) and n<=(hi or 1000000) then return n end\nend\nlocal function list(s)return s=='-' and {} or split(s,',') end\nlocal function keys(o)local a={};for k in pairs(o) do a[#a+1]=k end;table.sort(a);return a end\nlocal function values(o,f)local a={};for _,k in ipairs(keys(o)) do a[#a+1]=f(k,o[k]) end;return #a==0 and '-' or table.concat(a,',') end\nlocal function reserved(s,p)local n=0;for k in pairs(s.active) do if s.items[k][2]==p then n=n+s.items[k][3] end end;return n end\nlocal function contains(t,v) for _,x in ipairs(t) do if x==v then return true end end;return false end\nlocal function allowed(t,c)return contains(t=='x' and {'u','i','g','c','t'} or {'u','r','d','m'},c) end\nlocal function fresh()return {seq=0,pools={},sites={},items={},assess={},active={}} end\nlocal function write(s)\n return table.concat({'pd2',s.seq,values(s.pools,function(k,v)return table.concat({k,v[1],v[2]},':') end),values(s.sites,function(k)return k end),values(s.items,function(k,v)return table.concat({k,v[1],v[2],v[3],v[4]},':') end),values(s.assess,function(k,v)return k..':'..v end),values(s.active,function(k,v)return k..':'..v end)},'|')\nend\nlocal function read(cap)\n if type(cap)~='string' or #cap>2000 or not cap:match('^[a-z0-9_|:,%-]+$') then return nil end\n local a=split(cap,'|');if #a~=7 or a[1]~='pd2' then return nil end;local s=fresh();s.seq=num(a[2],1,999999999);if not s.seq then return nil end\n for _,r in ipairs(list(a[3])) do local p=split(r,':');local k,u,n=p[1],p[2],num(p[3]);if #p~=3 or not id(k) or not id(u) or not n or s.pools[k] then return nil end;s.pools[k]={u,n} end\n for _,k in ipairs(list(a[4])) do if not id(k) or s.sites[k] then return nil end;s.sites[k]=true end\n for _,r in ipairs(list(a[5])) do local p=split(r,':');local k,t,pool,n,c=p[1],p[2],p[3],num(p[4]),p[5];if #p~=5 or not id(k) or s.items[k] or not contains({'m','t','x'},t) or not allowed(t,c) or not n or (t=='x' and (pool~='-' or n~=0)) or (t~='x' and (not s.pools[pool] or n==0)) then return nil end;s.items[k]={t,pool,n,c} end\n for _,r in ipairs(list(a[6])) do local p=split(r,':');if #p~=3 or not s.items[p[1]] or not s.sites[p[2]] or not contains({'c','i','u'},p[3]) then return nil end;local k=p[1]..':'..p[2];if s.assess[k] then return nil end;s.assess[k]=p[3] end\n for _,r in ipairs(list(a[7])) do local p=split(r,':');if #p~=2 or not s.items[p[1]] or s.items[p[1]][1]=='x' or not s.sites[p[2]] or s.active[p[1]] then return nil end;s.active[p[1]]=p[2] end\n for k,v in pairs(s.pools) do if reserved(s,k)>v[2] then return nil end end\n if write(s)~=cap then return nil end;return s\nend\nlocal function poolView(s,k)local p=s.pools[k];return k..' '..(p[2]-reserved(s,k))..'/'..p[2]..' '..p[1] end\nlocal function itemView(s,k)local v=s.items[k];local r=k..': '..({m='magic',t='technology',x='material'})[v[1]]..', '..({u='unknown',r='ready',d='disabled',m='maintenance',i='intact',g='degraded',c='contaminated',t='treated'})[v[4]];if v[1]=='x' then return r end;r=r..', '..v[3]..' '..s.pools[v[2]][1]..' in '..v[2];if s.active[k] then return r..'; active at '..s.active[k]..'; local assessment '..({c='compatible',i='incompatible',u='unknown'})[s.assess[k..':'..s.active[k]] or 'u'] end;return r..'; inactive' end\nlocal function view(s)\n local a,b={},{};for _,k in ipairs(keys(s.pools)) do a[#a+1]=poolView(s,k) end\n for _,k in ipairs(keys(s.active)) do b[#b+1]=k..'@'..s.active[k] end;local full=table.concat(a,'; ')..'; active: '..(#b>0 and table.concat(b,',') or 'none');if #full<=200 then return full end;return 'Pools '..#a..'; items '..#keys(s.items)..'; active '..#b..'. Query status pool ID or status item ID for detail.'\nend\nlocal function pd2(cap,req)\n local function bad(status)return status,cap,'' end\n if type(cap)~='string' or type(req)~='string' or #req>(req:sub(1,8)=='restore ' and 2008 or 200) or not req:match('^[a-z0-9_|:, %-]+$') then return bad('wrong_shape') end\n local s=cap=='' and fresh() or read(cap);if not s then return bad('invalid_capsule') end\n local p=split(req,' ');for _,v in ipairs(p) do if v=='' then return bad('wrong_shape') end end\n if p[1]=='status' and #p==1 then return 'ok',cap,view(s) end\n if p[1]=='status' and #p==3 and p[2]=='pool' then if not s.pools[p[3]] then return bad('unknown_pool') end;return 'ok',cap,poolView(s,p[3]) end\n if p[1]=='status' and #p==3 and p[2]=='item' then if not s.items[p[3]] then return bad('unknown_item') end;return 'ok',cap,itemView(s,p[3]) end\n if p[1]=='check' and #p==3 then if not s.items[p[2]] then return bad('unknown_item') end;if not s.sites[p[3]] then return bad('unknown_site') end;local c=s.assess[p[2]..':'..p[3]] or 'u';return 'ok',cap,p[2]..'@'..p[3]..': '..({c='compatible',i='incompatible',u='unknown'})[c] end\n if p[1]=='restore' and #p==2 then if cap~='' then return bad('owner_exists') end;local r=read(p[2]);if not r then return bad('invalid_capsule') end;return 'ok',p[2],view(r) end\n if p[#p]~='confirmed' then return bad('unconfirmed') end\n local q=num(p[1],1,999999999);if not q then return bad('wrong_shape') end;if q<=s.seq then return bad('stale_sequence') end;if q~=s.seq+1 then return bad('sequence_gap') end\n local op,k,l,t,v=p[2],p[3],p[4],p[5],p[6];local arity={pool=3,site=1,revise=1,ability=4,material=1,condition=2,compat=3,start=2,stop=1,reset=0};if not arity[op] or #p~=arity[op]+3 or (arity[op]>0 and not id(k)) then return bad('wrong_shape') end\n if op=='reset' then return 'ok','','reset confirmed' end\n if op=='pool' then local n=num(t);if not id(l) or not n then return bad('invalid_domain') end;if s.pools[k] and s.pools[k][1]~=l then return bad('unit_mismatch') end;if n<reserved(s,k) then return bad('over_reserved') end;s.pools[k]={l,n}\n elseif op=='site' then if s.sites[k] then return bad('duplicate_site') end;s.sites[k]=true\n elseif op=='revise' then if not s.sites[k] then return bad('unknown_site') end;for key in pairs(s.assess) do if key:sub(-#k-1)==':'..k then s.assess[key]=nil end end\n elseif op=='ability' or op=='material' then if s.items[k] then return bad('duplicate_item') end;if op=='material' then s.items[k]={'x','-',0,'u'} else local n=num(v,1);if not contains({'m','t'},l) or not s.pools[t] or not n then return bad('invalid_domain') end;s.items[k]={l,t,n,'u'} end\n else\n  local it=s.items[k];if not it then return bad('unknown_item') end\n  if op=='condition' then if not allowed(it[1],l) then return bad('invalid_domain') end;it[4]=l\n  elseif op=='compat' then if not s.sites[l] then return bad('unknown_site') end;if not contains({'c','i','u'},t) then return bad('invalid_domain') end;s.assess[k..':'..l]=t\n  elseif op=='start' then if it[1]=='x' then return bad('not_ability') end;if not s.sites[l] then return bad('unknown_site') end;if s.active[k] then return bad('already_active') end;if it[4]~='r' then return bad('not_ready') end;if s.assess[k..':'..l]~='c' then return bad('not_compatible') end;if it[3]>s.pools[it[2]][2]-reserved(s,it[2]) then return bad('insufficient_capacity') end;s.active[k]=l\n  elseif op=='stop' then if not s.active[k] then return bad('not_active') end;s.active[k]=nil end\n end\n s.seq=q;local next=write(s);if #next>2000 then return bad('capsule_full') end;if not read(next) then return bad('invalid_result') end;return 'ok',next,view(s)\nend\n\n-- Only explicit calculator requests change the dedicated owner.\nif type(state)~='table' then return {} end\nlocal raw=type(user_message)=='string' and user_message or ''\nlocal function natural(t)\n if #t>200 or t:find('[\\r\\n]') then return nil end\n local a,b=t:match('^Calculate weight: ([%d.]+) kg at ([%d.]+) m/s%^2[.!]?$');if a and b then\n  local function operand(s)local x,y=s:match('^(%d+)%.(%d+)$');if not x then x=s:match('^(%d+)$');y='' end;return x and #x<=12 and #y<=9 end\n  if operand(a) and operand(b) then return 'plan','weight|'..a..'|'..b..'|confirmed' end\n end\n local p=t:match('^How much capacity is free in ([a-z][a-z0-9_%-]*)%?$');if p and id(p) then return 'query','status pool '..p end\n local q=t:match('^What is the condition of ([a-z][a-z0-9_%-]*)%?$');if q and id(q) then return 'query','status item '..q end\nend\nlocal kind,nat=natural(raw)\nlocal direct=raw:sub(1,5)=='!pd2 ' or raw:sub(1,15)=='!physical-plan ' or kind~=nil\nlocal req=type(state.pd_request)=='string' and state.pd_request or ''\nlocal incoming=raw:sub(1,5)=='!pd2 ' and raw or raw:sub(1,15)=='!physical-plan ' and raw:sub(16) or kind=='query' and '!pd2 '..nat or nat or ''\nif direct and req~='' and req~=incoming then return {pd_status='conflicting_requests',pd_result='',pd_request=''} end\nif direct then req=incoming end\nif req=='' then return {pd_status='',pd_result=''} end\nif req:sub(1,5)~='!pd2 ' then local s,r=request(req);return {pd_status=s,pd_result=r,pd_request=''} end\nlocal function bad(s)return {pd_status=s,pd_result='',pd_request=''} end\nlocal chunkIds={'pd_capsule','pd_capsule_2','pd_capsule_3','pd_capsule_4','pd_capsule_5','pd_capsule_6','pd_capsule_7','pd_capsule_8','pd_capsule_9','pd_capsule_10'}\nlocal parts,ended={},false\nfor i,k in ipairs(chunkIds) do\n local x=state[k];if i>1 and x==nil then x='' end\n if type(x)~='string' or #x>200 or (ended and x~='') then return bad('invalid_owner') end\n parts[i]=x;if #x<200 then ended=true end\nend\nlocal cap=table.concat(parts)\nlocal function digest(v)local h=0;for i=1,#v do h=(h*131+v:byte(i))%2147483647 end;return #v..':'..h end\nlocal saved=state.pd_digest\nif saved==nil or saved=='' then if #cap>200 then return bad('invalid_owner') end elseif type(saved)~='string' or saved~=digest(cap) then return bad('invalid_owner') end\nif cap~='' and not read(cap) then return bad('invalid_capsule') end\nif type(state.pd_last_count)~='number' or state.pd_last_count%1~=0 or state.pd_last_count<0 or state.pd_last_count>1000000000 then return bad('invalid_owner') end\nif kind=='query' then local s,c,r=pd2(cap,nat);if s~='ok' then return bad(s) end;return {pd_status=s,pd_result=r,pd_request=''} end\nlocal count=type(message_count)=='number' and message_count%1==0 and message_count>=1 and message_count<=1000000000 and message_count or nil\nif not count then return bad('unverified_turn') end\nif count<=state.pd_last_count then return bad('repeated_or_edited_turn') end\nlocal s,c,r=pd2(cap,req:sub(6))\nif s~='ok' then return bad(s) end\nif #r>200 then return bad('result_budget') end\nlocal out={pd_status=s,pd_result=r,pd_request='',pd_last_count=count,pd_digest=digest(c)}\nfor i,k in ipairs(chunkIds) do out[k]=c:sub((i-1)*200+1,i*200) end\nreturn out\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "id": "ab550ac8-3f58-5e90-a4db-d66dcf3fb965"
+}

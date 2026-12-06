@@ -1,0 +1,71 @@
+{
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null,
+  "name": "Living Species V0.4.3-alpha — Proportions",
+  "description": "Optional read-only reference estimates. Exact named form, reference axis and dimension; individual measurement wins.",
+  "short_description": "Reference estimates from known body profiles; no state writes.",
+  "user_instructions": "Use an explicit matching profile and measurement or ask for an applicable estimate. ls_request accepts PROFILE|FORM|DIMENSION|AXIS|REFERENCE|UNIT|ACTUAL|confirmed. A direct value overrides estimates; unknown dimensions stay unknown. One-shot request fields are consumed on acceptance or rejection. Conflicting simultaneous inputs must be resubmitted explicitly. This playbook has no persistent anatomical registry: an accepted estimate never modifies the body or game state.",
+  "fallback_user_instructions": "Do not select human cohorts or natural fauna based on appearance or gender. No mutation, diagnosis, fit prediction or new anatomy.",
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": true,
+  "allow_use_as_template": false,
+  "definition": {
+    "variables": [
+      {
+        "id": "ls_request",
+        "name": "ls_request",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "ls_status",
+        "name": "ls_status",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "ls_result",
+        "name": "ls_result",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "ls_reference",
+          "label": "Estimate only an explicitly selected anatomical reference",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "local profiles={[\"human-f\"]={[\"form\"]=\"adult-human\",[\"axis\"]=\"stature\",[\"dimensions\"]={[\"eye-height\"]={0.9277,0.9277},[\"shoulder-height\"]={0.8168,0.8168},[\"elbow-height\"]={0.6305,0.6305},[\"knuckle-height\"]={0.4374,0.4374},[\"sitting-height\"]={0.5296,0.5296},[\"head-breadth\"]={0.0903,0.0903},[\"head-circumference\"]={0.3421,0.3421},[\"interpupillary-distance\"]={0.0363,0.0363},[\"elbow-fingertip-length\"]={0.2623,0.2623},[\"hand-length\"]={0.1118,0.1118},[\"hand-breadth\"]={0.0477,0.0477},[\"hand-circumference\"]={0.1144,0.1144},[\"chest-depth\"]={0.1508,0.1508},[\"foot-length\"]={0.1502,0.1502},[\"foot-breadth\"]={0.0551,0.0551},[\"sitting-hip-breadth\"]={0.2268,0.2268},[\"sitting-knee-height\"]={0.3103,0.3103}}},[\"human-m\"]={[\"form\"]=\"adult-human\",[\"axis\"]=\"stature\",[\"dimensions\"]={[\"eye-height\"]={0.9355,0.9355},[\"shoulder-height\"]={0.8226,0.8226},[\"elbow-height\"]={0.6331,0.6331},[\"knuckle-height\"]={0.4343,0.4343},[\"sitting-height\"]={0.5219,0.5219},[\"head-breadth\"]={0.0887,0.0887},[\"head-circumference\"]={0.3272,0.3272},[\"interpupillary-distance\"]={0.0357,0.0357},[\"elbow-fingertip-length\"]={0.2759,0.2759},[\"hand-length\"]={0.1097,0.1097},[\"hand-breadth\"]={0.0512,0.0512},[\"hand-circumference\"]={0.1241,0.1241},[\"chest-depth\"]={0.1394,0.1394},[\"foot-length\"]={0.155,0.155},[\"foot-breadth\"]={0.0564,0.0564},[\"sitting-hip-breadth\"]={0.2039,0.2039},[\"sitting-knee-height\"]={0.3128,0.3128}}},[\"red-fox\"]={[\"form\"]=\"natural\",[\"axis\"]=\"head-body-length\",[\"dimensions\"]={[\"tail-length\"]={0.333,1.22}}},[\"wildcat\"]={[\"form\"]=\"natural\",[\"axis\"]=\"body-length-as-reported\",[\"dimensions\"]={[\"tail-length\"]={0.28,0.7}}},[\"corsac-fox\"]={[\"form\"]=\"natural\",[\"axis\"]=\"head-body-length\",[\"dimensions\"]={[\"tail-length\"]={0.416,0.7}}},[\"meadow-vole\"]={[\"form\"]=\"natural\",[\"axis\"]=\"body-length\",[\"dimensions\"]={[\"tail-length\"]={0.3333333333333333,0.5}}},[\"barn-owl\"]={[\"form\"]=\"natural\",[\"axis\"]=\"body-length-as-reported\",[\"dimensions\"]={[\"wingspan\"]={2.675,3.438}}},[\"daubenton-bat\"]={[\"form\"]=\"natural\",[\"axis\"]=\"head-body-length\",[\"dimensions\"]={[\"wingspan\"]={4.0,6.875}}}}\n\nlocal function request(w)\n local function bad(s)return s,'' end\n if type(w)~='string' or w=='' or w:find('[^a-z0-9.|~_%-]') then return bad('wrong_shape') end\n if #w>200 then return bad('request_budget') end\n local p={} for x in (w..'|'):gmatch('(.-)|') do p[#p+1]=x end\n if #p~=8 then return bad('wrong_shape') end\n if p[8]~='confirmed' then return bad('unconfirmed') end\n local model=profiles[p[1]];if not model then return bad('unsupported_profile') end\n local k=model.dimensions[p[3]];if p[2]~=model.form or p[4]~=model.axis or not k then return bad('incompatible_reference') end\n local unit=p[6];if not ({m=true,cm=true,mm=true,km=true,ft=true,['in']=true,yd=true})[unit] then return bad('invalid_unit') end\n local function positive(s)\n  local a,b=s:match('^(%d+)%.(%d+)$');if not a then a=s:match('^(%d+)$');b='' end\n  if not a or #a>12 or #b>9 then return nil end\n  local v=tonumber(s);if v<=0 or v>1e12 then return nil end;return v+0.0\n end\n local r,m=positive(p[5]),positive(p[7]);if (p[5]~='~' and not r) or (p[7]~='~' and not m) then return bad('invalid_measurement') end\n local kind,a,b='individual-measurement',m,m\n if not m then if not r then return bad('missing_reference') end;kind='reference-estimate';a,b=r*k[1],r*k[2] end\n return 'ok',string.format('{\"kind\":\"%s\",\"min\":%.17g,\"max\":%.17g,\"unit\":\"%s\"}',kind,a,b,unit)\nend\nlocal function natural(m)\n if type(m)~='string' or #m>200 or m:find('[\\r\\n]') then return nil end\n local p,d,a,r,u,f=m:match('^Estimate ([a-z0-9%-]+) ([a-z%-]+) from ([a-z%-]+) ([0-9.]+) ([a-z]+) using the ([a-z%-]+) reference[.!]?$')\n if not p then\n  local name,value,unit,cohort=m:match('^Estimate ([a-z %-]+) for an adult human ([0-9.]+) ([a-z]+) tall using the ([a-z]+) cohort reference[.!]?$')\n  if name and (cohort=='female' or cohort=='male') then p='human-'..cohort:sub(1,1);d=name:gsub(' ','-');a='stature';r=value;u=unit;f='adult-human' end\n end\n if not p or (f~='adult-human' and f~='natural') or not ({m=true,cm=true,mm=true,km=true,ft=true,['in']=true,yd=true})[u] then return nil end\n local x,y=r:match('^(%d+)%.(%d+)$');if not x then x=r:match('^(%d+)$');y='' end;if not x or #x>12 or #y>9 then return nil end\n return table.concat({p,f,d,a,r,u,'~','confirmed'},'|')\nend\nlocal w=natural(user_message)\nif not w and type(user_message)=='string' and user_message:sub(1,17)=='!species-measure ' then w=user_message:sub(18) end\nif type(state)=='table' and state.ls_request~=nil and type(state.ls_request)~='string' then return {ls_status='wrong_shape',ls_result='',ls_request=''} end\nlocal pending=type(state)=='table' and type(state.ls_request)=='string' and state.ls_request or ''\nif w and pending~='' and w~=pending then return {ls_status='conflicting_requests',ls_result='',ls_request=''} end\nif not w and pending~='' then w=pending end\nif not w then return {ls_status='',ls_result='',ls_request=''} end\nlocal s,r=request(w);return {ls_status=s,ls_result=r,ls_request=''}\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "id": "c6e07cef-05b8-5541-90fc-ab41bba763e0"
+}

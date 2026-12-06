@@ -1,0 +1,71 @@
+{
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null,
+  "name": "Living Worlds V0.3.5-alpha — Service dependencies",
+  "description": "Read-only availability derivation for confirmed fictional mandatory dependencies, up to 8 nodes.",
+  "short_description": "Fictional dependency availability from a confirmed snapshot.",
+  "user_instructions": "Supply lw_request as ID:LOCAL:DEPENDENCIES, joined by |; dependencies joined by + or - for none; local up/down/unknown. Example mill:down:-|bakery:up:mill. Fiction only; ordinary play needs no command. Current explicit English form: Check fictional services: mill is down; bakery is up and depends on mill. Optional direct !world-dependencies request uses the same snapshot syntax. One-shot request fields are consumed on acceptance or rejection. Conflicting simultaneous inputs must be resubmitted explicitly. A rejected or conflicting request never changes permanent configuration or an existing game checkpoint. This playbook has no persistent checkpoint and cannot commit a world event. If an explicit natural-language request is malformed while a compact request is pending, both inputs are rejected and must be resubmitted.",
+  "fallback_user_instructions": "No inferred failures, repairs, events or state mutation. Only derive availability from confirmed mandatory dependencies.",
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": true,
+  "allow_use_as_template": false,
+  "definition": {
+    "variables": [
+      {
+        "id": "lw_request",
+        "name": "lw_request",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "lw_status",
+        "name": "lw_status",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "lw_result",
+        "name": "lw_result",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "lw_dependencies",
+          "label": "Evaluate confirmed fictional service snapshot",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "local function request(raw)\n if type(raw)~='string' or raw:find('[\\128-\\255]') then return 'wrong_shape','' end\n if #raw>200 then return 'request_budget','' end\n if raw=='' or raw:find('[^a-z0-9_:|+%-]') then return 'wrong_shape','' end\n local function split(s,sep)local t={} for x in (s..sep):gmatch('(.-)'..(sep=='+' and '%+' or sep)) do t[#t+1]=x end return t end\n local function id(s)return type(s)=='string' and #s<=10 and s:match('^[a-z][a-z0-9_]*$') and s~='constructor' and s~='prototype' end\n local rows=split(raw,'|');if #rows>8 then return 'wrong_shape','' end\n local nodes,order={},{}\n for _,row in ipairs(rows) do\n  local t=split(row,':');if #t~=3 or not id(t[1]) or (t[2]~='up' and t[2]~='down' and t[2]~='unknown') then return 'invalid_node','' end\n  if nodes[t[1]] then return 'duplicate_node','' end\n  local deps=t[3]=='-' and {} or split(t[3],'+');local seen={};if #deps>8 then return 'invalid_node','' end\n  for _,x in ipairs(deps)do if not id(x) or seen[x] then return 'invalid_node','' end;seen[x]=true end\n  nodes[t[1]]={localstate=t[2],deps=deps,effective='unknown'};order[#order+1]=t[1]\n end\n for i=1,#order+1 do local changed=false\n  for _,k in ipairs(order) do local n=nodes[k];local all=true;local anydown=false\n   for _,d in ipairs(n.deps)do local q=nodes[d] and nodes[d].effective or 'unknown';if q~='up' then all=false end;if q=='down' then anydown=true end end\n   local v='unknown';if n.localstate=='down' or anydown then v='down' elseif n.localstate=='up' and all then v='up' end\n   if v~=n.effective then changed=true;n.effective=v end\n  end\n  if not changed then break end\n end\n local out={};for _,k in ipairs(order) do out[#out+1]=k..'='..nodes[k].effective end\n return 'ok',table.concat(out,';')\nend\n-- Match the existing JS natural syntax; not a free-prose inference engine.\nlocal function natural(m)\n if type(m)~='string' or #m>400 or m:find('[^ -~]') then return nil end\n m=m:lower();local prefix='check fictional services: '\n if m:sub(1,#prefix)~=prefix then return nil end\n local body=m:sub(#prefix+1):gsub('%.$','');local rows={}\n for row in (body..'; '):gmatch('(.-); ') do\n  local id,st,deps=row:match('^([a-z][a-z0-9_]*) is ([a-z]+) and depends on (.+)$')\n  if not id then id,st=row:match('^([a-z][a-z0-9_]*) is ([a-z]+)$');deps='-' end\n  if not id or #id>10 or not ({up=true,down=true,unknown=true})[st] then return nil end\n  if deps=='-' and row:find(' and depends on ',1,true) then return nil end\n  if deps~='-' then\n   local pieces={};for q in (deps..', '):gmatch('(.-), ') do if #q>10 or not q:match('^[a-z][a-z0-9_]*$') then return nil end;pieces[#pieces+1]=q end\n   if #pieces==0 then return nil end;deps=table.concat(pieces,'+')\n  end\n  rows[#rows+1]=id..':'..st..':'..deps\n end\n if #rows==0 then return nil end;return table.concat(rows,'|')\nend\nlocal pending=type(state)=='table' and type(state.lw_request)=='string' and state.lw_request or ''\nlocal raw=natural(user_message)\nif raw==nil and pending~='' and type(user_message)=='string' and user_message:lower():sub(1,26)=='check fictional services: ' then return {lw_status='wrong_shape',lw_result='',lw_request=''} end\nif not raw and type(user_message)=='string' then raw=user_message:match('^!world%-dependencies (.*)$') end\nif raw and pending~='' and raw~=pending then return {lw_status='conflicting_requests',lw_result='',lw_request=''} end\nif raw==nil then raw=pending end\nif raw=='' then\n if type(user_message)=='string' and user_message:sub(1,20)=='!world-dependencies ' then return {lw_status='wrong_shape',lw_result='',lw_request=''} end\n return {lw_status='',lw_result='',lw_request=''}\nend\nlocal status,result=request(raw)\nreturn {lw_status=status,lw_result=result,lw_request=''}\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "id": "812f85f0-5374-5b6a-8d86-38d400eb6780"
+}
