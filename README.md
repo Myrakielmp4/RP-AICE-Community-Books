@@ -18,7 +18,7 @@ Each directory contains the latest approved native files for that pack. Componen
 
 | Pack | Version(s) | Lore entries | Purpose |
 | --- | --- | ---: | --- |
-| [Combat](books/Combat/) | 0.2.0–0.2.2-alpha | 32 | Encounters, positioning, tactics, attacks, opposition and consequences |
+| [Combat](books/Combat/) | 0.2.0–0.2.3-alpha | 32 | Encounters, positioning, tactics, attacks, opposition and consequences |
 | [Monster Tamer](books/Monster%20Tamer/) | 0.2.0–0.2.5-alpha | 43 | Creature bonds, training, care, teams, evolution and encounters |
 | [Roguelike](books/Roguelike/) | 0.2.0–0.2.2-alpha | 66 | Dungeon exploration, authored maps, procedural expeditions and run continuity |
 | [Dating Sim](books/Dating%20Sim/) | 0.2.0–0.2.3-alpha | 68 | Directional relationships, schedules, routes, commitments and boundaries |
@@ -280,6 +280,8 @@ Choose the smallest set that matches your own fiction. These books are reusable 
 Keep canon and actual mutable game state separate. The character owns identity and personal preferences; the world owns its setting facts; lorebooks supply relevant reference material; the selected mechanical owner resolves its own confirmed events. A separate read-only calculator may explain a result but must not apply it again. In particular, do not double-charge stamina, money, health, time or training progress through competing scripts.
 
 Use native context limits and measured usage where possible. Retrieve relevant entries; avoid injecting the entire library or repeated full summaries. Do not turn a token budget, checksum, summary, marker or compact checkpoint into a claim of unlimited memory.
+
+**Cross-pack compatibility note:** local composition tests cover the published script units with simulated host adapters, not live hosted execution. The optional stateful Combat, Dating Sim, Monster Tamer and Roguelike vFlip engines require their own compatible state. A simulation with one shared root object reproduces a conservative refusal to update foreign state; actual vFlip state isolation still needs live confirmation. Do not combine stateful engines in one shared-state slot or concatenate their script sources. Use separate native script entries and verify isolation before relying on combined persistent modes. Combat, Dating Sim, Monster Tamer and Roguelike currently leave the vFlip lorebook token budget unset; check the host's effective defaults. Other declared budgets are per-export settings, not measured allocations or a combined context allowance. Combat's AICharacterCards V0.2.3-alpha aligns two numerical-encounter trigger groups with the other projections, retaining all 32 notice bodies.
 
 ## Compatibility, testing and limitations
 

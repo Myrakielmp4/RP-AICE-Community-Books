@@ -1,5 +1,5 @@
 {
-  "name": "Combat / Beat Them All V0.2.2-alpha",
+  "name": "Combat / Beat Them All V0.2.3-alpha",
   "entries": {
     "5": {
       "uid": 5,
@@ -1532,9 +1532,9 @@
     "0": {
       "uid": 0,
       "key": [
-        "combat encounter",
+        "numeric combat encounter",
         "initiative order",
-        "combat round"
+        "numeric combat round"
       ],
       "keysecondary": [],
       "comment": "Combat | Encounter and initiative",
@@ -1555,9 +1555,9 @@
       "scanDepth": 3,
       "matchWholeWords": true,
       "keys": [
-        "combat encounter",
+        "numeric combat encounter",
         "initiative order",
-        "combat round"
+        "numeric combat round"
       ],
       "secondary_keys": [],
       "id": 0,
@@ -1717,9 +1717,9 @@
       "uid": 4,
       "key": [
         "reaction window",
-        "boss phase",
-        "combat aftermath",
-        "end of encounter"
+        "numeric boss phase",
+        "numeric combat aftermath",
+        "numeric end of encounter"
       ],
       "keysecondary": [],
       "comment": "Combat | Counterplay and aftermath",
@@ -1741,9 +1741,9 @@
       "matchWholeWords": true,
       "keys": [
         "reaction window",
-        "boss phase",
-        "combat aftermath",
-        "end of encounter"
+        "numeric boss phase",
+        "numeric combat aftermath",
+        "numeric end of encounter"
       ],
       "secondary_keys": [],
       "id": 4,
