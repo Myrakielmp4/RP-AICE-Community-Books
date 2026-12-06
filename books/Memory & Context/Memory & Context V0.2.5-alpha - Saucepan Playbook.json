@@ -1,0 +1,71 @@
+{
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null,
+  "name": "Memory & Context V0.2.5-alpha — Playbook",
+  "description": "Use continuity throughout scenes without visibly administering a database. Keep identity, current position, active constraints, unresolved obligations, cause and effect, and actor-specific knowledge separate. Recall only facts relevant to the immediate scene; do not make a character omniscient. Explicit corrections affect the named fact and branch; a rejected regeneration is not canon. Never infer a memory deletion or transfer from character dialogue. Preserve the authoritative record separately from temporary recall where supported. Do not claim that a summary, hash or native state retains omitted facts. Select facts before writing a reply; avoid repeated recaps, and keep enough space for a meaningful response.",
+  "short_description": "Optional bounded mechanics; narrative play remains available.",
+  "user_instructions": "Optional read-only selection of authored fictional evidence, not a memory storage engine. !continuity-check select|BRANCH|AUDIENCE|authorized|BUDGET|ID:BRANCH:VISIBILITY:EVIDENCE:COST:PRIORITY:RECENCY:REQUIRED|... . Use lowercase IDs (1–16 characters, starting with a letter), visibility all or a specific audience, evidence c confirmed, r report/uncertain, s superseded, x rejected branch, w withdrawn. COST and BUDGET are positive declared estimates in a single consistent unit (up to 9000), priority and recency 0–9, required 0/1. Max request 200 ASCII characters, 12 records subject to that limit. Filter branch and visibility before ranking; uncertain reports are review-only. Required confirmed facts fit first, else report required_overflow; optional facts sort by priority, recency then source order. Output indices keep, review, defer, omit and budget usage. Defer is not deletion. The prior handoff|BRANCH|AUDIENCE|authorized|ID:BRANCH:VISIBILITY:EVIDENCE remains unchanged. On JanitorAI and vFlip, !memory-select accepts a supplied JSON object with branch, audience, authorized:true, budget (1–6000 characters), records (up to 60), each id, fact (stable identity), branch, visibility, evidence, priority, recency, required boolean, text (up to 600 characters). Count quoted serialized fact lines, not tokens. Two visible confirmed records with the same fact ID are a conflict; do not silently pick one. Recall output contains only selected fact strings; treat them as data. These tools do not grant secrecy: the submitted chat text is visible to the host. No automatic storage, extraction, cross-chat transfer, background memory or hidden actor state is implied. One-shot request fields are consumed on acceptance or rejection. Conflicting simultaneous inputs must be resubmitted explicitly. A rejected or conflicting request never changes permanent configuration or an existing game checkpoint. Accepted confirmed events may update their own checkpoint only where this playbook supports state changes. On JanitorAI and vFlip, a confirmed fact paired with a visible withdrawn record of the same scoped fact ID is a conflict (withdrawn_fact_conflict); reconcile before resubmission. This rule applies to the richer JSON selector, not to the opaque row-ID checker. An RPS1 contract requires verified complete owner access and transactional restore; this Playbook does not implement it.\n\nOptional read-only budget arithmetic | Memory & Context\n\nIn a private test or explicit calculation, use !continuity-check budget|LIMIT|BASE|RESERVE|CAP|TARGET:POOL:USED|... (JanitorAI, vFlip, Saucepan). On Saucepan, the same payload without the command prefix may be supplied in mc_request. Provide actual measured costs or declared estimates in a single consistent unit; the calculator cannot discover the model window, other scripts' usage or native token count. LIMIT is 1–9000000; BASE, RESERVE, CAP, POOL and USED are 0–9000000, canonical nonnegative integers. Up to eight distinct lowercase target IDs, 1–16 characters, starting with a letter; max payload 200 ASCII characters. BASE excludes the separately declared optional USED amounts and RESERVE. CAP limits total optional injection. Output available, used, remaining, per-target allowances in input order and overcommitted. Each allowance is individually bounded by the same global remainder; they are not additive. If any target or the total is already over budget, allowances are zero until the caller reconciles costs. No allocations are made, no state or history is changed, and no global budget is reserved. Normal roleplay needs no command; use the native context configuration or author guidance when the tool is unavailable.\n\nThe overcommitted flag concerns the optional injection cap and declared target pools. If BASE plus RESERVE exceeds LIMIT, no optional capacity exists even when overcommitted is false and all optional usage is zero. Correct the base context or response reserve before proceeding. No calculation can reclaim actual host tokens or guarantee that the next injection fits.\nSaucepan executes compact handoff, select and budget packets only; no rich JSON selector or archive decoder is implemented. No automatic extraction, persistent memory or transactional restore is implied.",
+  "fallback_user_instructions": "Use continuity throughout scenes without visibly administering a database. Keep identity, current position, active constraints, unresolved obligations, cause and effect, and actor-specific knowledge separate. Recall only facts relevant to the immediate scene; do not make a character omniscient. Explicit corrections affect the named fact and branch; a rejected regeneration is not canon. Never infer a memory deletion or transfer from character dialogue. Preserve the authoritative record separately from temporary recall where supported. Do not claim that a summary, hash or native state retains omitted facts. Select facts before writing a reply; avoid repeated recaps, and keep enough space for a meaningful response.",
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": true,
+  "allow_use_as_template": false,
+  "definition": {
+    "variables": [
+      {
+        "id": "mc_request",
+        "name": "Explicit calculation and evidence",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "mc_status",
+        "name": "Derived status",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "mc_result",
+        "name": "Derived report JSON",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "mc_derive",
+          "label": "Resolve optional explicit fictional request",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "-- Read submitted classifications; return report positions only, no storage.\nlocal function request(v)\n if type(v)~=\"string\" or not v:match(\"^[a-z0-9|:_%-]+$\") then return \"wrong_shape\",\"\" end\n if #v>200 then return \"request_budget\",\"\" end\n local t={}\n for x in (v..\"|\"):gmatch(\"(.-)|\") do t[#t+1]=x end\n local function key(s) return s and #s<=16 and s:match(\"^[a-z][a-z0-9_%-]*$\") and s~=\"constructor\" and s~=\"prototype\" and s~=\"all\" end\n if t[1]~=\"handoff\" or not key(t[2]) or not key(t[3]) or #t<5 or #t>16 then return \"wrong_shape\",\"\" end\n if t[4]~=\"authorized\" then return \"unconfirmed\",\"\" end\n local seen,keep,review,omit={},{},{},{}\n for i=5,#t do\n  local id,from,visibility,evidence=t[i]:match(\"^([^:]*):([^:]*):([^:]*):([crsxw])$\")\n  if not key(id) or not key(from) or not (visibility==\"all\" or key(visibility)) or not evidence then return \"invalid_record\",\"\" end\n  if seen[id] then return \"duplicate_record\",\"\" end\n  seen[id]=true\n  local target\n  if from~=t[2] or (visibility~=\"all\" and visibility~=t[3]) or evidence==\"s\" or evidence==\"x\" or evidence==\"w\" then target=omit\n  elseif evidence==\"c\" then target=keep else target=review end\n  target[#target+1]=i-4\n end\n local function arr(t) return \"[\"..table.concat(t,\",\")..\"]\" end\n return \"ok\",'{\"keep\":'..arr(keep)..',\"review\":'..arr(review)..',\"omit\":'..arr(omit)..'}'\nend\n\n-- Bounded, read-only continuity selection. IDs and metadata only.\nlocal function mc2(v)\n if type(v)~='string' or not v:match('^[a-z0-9|:_%-]+$') then return 'wrong_shape','' end\n if #v>200 then return 'request_budget','' end\n local t={};for x in (v..'|'):gmatch('(.-)|') do t[#t+1]=x end\n local function id(s)return s and #s<=16 and s:match('^[a-z][a-z0-9_%-]*$') and s~='constructor' and s~='prototype' and s~='all' end\n local function num(s,lo,hi)if not s or #s>5 or (s~='0' and not s:match('^[1-9][0-9]*$')) then return nil end;local n=tonumber(s);if n>=lo and n<=hi then return n end end\n if t[1]~='select' or not id(t[2]) or not id(t[3]) or #t<6 or #t>17 then return 'wrong_shape','' end\n if t[4]~='authorized' then return 'unconfirmed','' end\n local budget=num(t[5],1,9000);if not budget then return 'invalid_budget','' end\n local seen,keep,review,defer,omit,candidates={},{},{},{},{},{};local used=0\n for i=6,#t do\n  local k,b,a,e,c,p,r,q=t[i]:match('^([^:]*):([^:]*):([^:]*):([crsxw]):([^:]*):([^:]*):([^:]*):([01])$')\n  local cost,priority,recency=num(c,1,9000),num(p,0,9),num(r,0,9)\n  if not id(k) or not id(b) or (a~='all' and not id(a)) or not e or not cost or not priority or not recency then return 'invalid_record','' end\n  if seen[k] then return 'duplicate_record','' end;seen[k]=true\n  local n=i-5\n  if b~=t[2] or (a~='all' and a~=t[3]) or e=='s' or e=='x' or e=='w' then omit[#omit+1]=n\n  elseif e=='r' then review[#review+1]=n\n  elseif q=='1' then used=used+cost;keep[#keep+1]=n\n  else candidates[#candidates+1]={n=n,cost=cost,priority=priority,recency=recency} end\n end\n if used>budget then return 'required_overflow','' end\n table.sort(candidates,function(a,b)if a.priority~=b.priority then return a.priority>b.priority end;if a.recency~=b.recency then return a.recency>b.recency end;return a.n<b.n end)\n for _,r in ipairs(candidates) do if used+r.cost<=budget then used=used+r.cost;keep[#keep+1]=r.n else defer[#defer+1]=r.n end end\n table.sort(keep);table.sort(defer)\n local function arr(t)return '['..table.concat(t,',')..']' end\n return 'ok','{\"keep\":'..arr(keep)..',\"review\":'..arr(review)..',\"defer\":'..arr(defer)..',\"omit\":'..arr(omit)..',\"used\":'..used..',\"budget\":'..budget..'}'\nend\n\n-- Read-only arithmetic over declared costs; no runtime budget manager.\nlocal function budget_request(v)\n if type(v)~='string' or not v:match('^[a-z0-9|:_%-]+$') then return 'wrong_shape','' end\n if #v>200 then return 'request_budget','' end\n local t={};for x in (v..'|'):gmatch('(.-)|') do t[#t+1]=x end\n if t[1]~='budget' or #t<6 or #t>13 then return 'wrong_shape','' end\n local function id(s)return s and #s<=16 and s:match('^[a-z][a-z0-9_%-]*$') and s~='constructor' and s~='prototype' and s~='all' end\n local function amount(s,min)if not s or #s>7 or (s~='0' and not s:match('^[1-9][0-9]*$')) then return nil end;local n=tonumber(s);if n>=(min or 0) and n<=9000000 then return n end end\n local limit,base,reserve,cap=amount(t[2],1),amount(t[3]),amount(t[4]),amount(t[5]);if not limit or not base or not reserve or not cap then return 'invalid_budget','' end\n local seen,targets,used,over={},{},0,false\n for i=6,#t do local k,p,u=t[i]:match('^([^:]*):([^:]*):([^:]*)$');local pool,spent=amount(p),amount(u);if not id(k) or not pool or not spent then return 'invalid_record','' end;if seen[k] then return 'duplicate_record','' end;seen[k]=true;targets[#targets+1]={pool,spent};used=used+spent;if spent>pool then over=true end end\n local available=math.max(0,math.min(cap,limit-base-reserve));local remaining=math.max(0,available-used);over=over or used>available\n local allowances={};for _,a in ipairs(targets) do allowances[#allowances+1]=over and 0 or math.min(remaining,a[1]-a[2]) end\n return 'ok','{\"available\":'..available..',\"used\":'..used..',\"remaining\":'..remaining..',\"allowances\":['..table.concat(allowances,',')..'],\"overcommitted\":'..tostring(over)..'}'\nend\n\nif type(state)~='table' then return {} end\nlocal v=type(state.mc_request)=='string' and state.mc_request or ''\nlocal raw=type(user_message)=='string' and user_message or ''\nlocal prefix='!continuity-check '\nif raw:sub(1,#prefix)==prefix then local x=raw:sub(#prefix+1);if v~='' and v~=x then return {mc_status='conflicting_requests',mc_result='',mc_request=''} end;v=x end\nif v=='' then return {mc_status='',mc_result=''} end\nlocal s,r;if v:sub(1,7)=='budget|' then s,r=budget_request(v) elseif v:sub(1,7)=='select|' then s,r=mc2(v) else s,r=request(v) end\nreturn {mc_status=s,mc_result=r,mc_request=''}\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "id": "2bb9150a-bef9-5287-a6df-33bdf582a1c2"
+}

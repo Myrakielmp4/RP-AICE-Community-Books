@@ -30,10 +30,11 @@ Each directory contains the latest approved native files for that pack. Componen
 | [Universal Comfort](books/Universal%20Comfort/) | 0.3.1-alpha | 35 | Participant-specific comfort and presentation without rewriting reality |
 | [Living Worlds](books/Living%20Worlds/) | 0.3.3–0.3.5-alpha | 68 | Coherent worlds, institutions, infrastructure, causality and autonomous activity |
 | [Living Roleplay](books/Living%20Roleplay/) | 0.3.3-alpha | 53 | Narrative structure, character initiative, relationships, voice and language |
+| [Memory & Context](books/Memory%20%26%20Context/) | 0.2.5-alpha | 24 | Fictional continuity, evidence, selective recall, scoped handoffs and declared context budgets |
 
-The initial public collection contains twelve packs and eighty native files. The Living Species public edition excludes private setting-specific material while keeping the remaining community entries and compatible calculations. The historical comprehensive species corpus has not been fully recovered; the current reference is not an exhaustive catalogue of all possible species.
+The public collection currently contains thirteen packs and eighty-seven native files. The Living Species public edition excludes private setting-specific material while keeping the remaining community entries and compatible calculations. The historical comprehensive species corpus has not been fully recovered; the current reference is not an exhaustive catalogue of all possible species.
 
-**In development, not included in this release:** Memory & Context, Companion Care, and Vorebook Encyclopedia. These will be added only after their community versions have completed the release review.
+**In development, not included in this release:** Companion Care and Vorebook Encyclopedia. These will be added only after their community versions have completed the release review.
 
 ## Quick start
 
@@ -84,7 +85,7 @@ The same concept is projected into the target's native format. Do not import a f
 
 You can also use the community books as reference material with a compatible online chat model or a locally hosted language model. You do not need RP-AICE Suite itself to read the exported text.
 
-- Select the relevant lorebook entries rather than sending all eighty files to the model. JSON metadata describes platform retrieval; it is not itself a useful story instruction.
+- Select the relevant lorebook entries rather than sending all eighty-seven files to the model. JSON metadata describes platform retrieval; it is not itself a useful story instruction.
 - In the JanitorAI projection, the entry's `content` is the primary instruction text. In Saucepan, use the relevant `content` entries' `text`; in World Info use the relevant entry `content`. Preserve the title, limitations, relevant canon and activation context.
 - Place the selected rules in the instruction/context or knowledge surface of your chosen frontend. Supply the actual character/world definition separately.
 - A plain LLM chat cannot execute a host-specific JS or Lua file just because the file was pasted into the prompt. Run code only in an explicitly compatible runtime. Where execution or memory is absent, use narrative rules and manually confirmed results; never invent persistence, a hidden ledger or a successful restore.
@@ -162,6 +163,40 @@ Supports emergent narrative structure: actor motives, scene questions, pressure 
 
 Language selection is scoped to the intended speaker and channel. Lock, training and mixed modes, reader translation, canonical vocabulary, register and uncertain terms are separate choices. Establish any essential language constraint in the persistent character/scenario setup rather than depending on a keyword alone. A reader-facing translation does not grant an in-world listener comprehension. This pack is lore-only and does not claim to enforce a deterministic language filter.
 
+### Memory & Context
+
+A setting-neutral reference for preserving fictional continuity. It distinguishes immutable canon, current mutable facts, historical values, reported claims, rejected branches, actor-specific knowledge, relationships, promises, open threads and authorized story transfers. Use it with normal free-form RP: only relevant memories should shape the next scene. Retrieval, a model-generated summary or a keyword match is not proof that an event happened. A corrected or withdrawn fact must not re-enter canon through an older recap.
+
+**Installation:** use the lorebook for your platform. JanitorAI additionally offers the optional JS calculator; vFlip has the calculator in its combined file; Saucepan offers the compact Lua Playbook. SillyTavern and AICharacterCards use the narrative reference only. The optional calculators inspect explicitly supplied fictional data; they do not capture messages, store facts, change game state, reserve live tokens or transfer data between chats.
+
+**Compact handoff:** submit a single line such as:
+
+`!continuity-check handoff|main|iris|authorized|a:main:all:c|b:alt:all:c|c:main:iris:r|d:main:npc:c`
+
+This returns keep [1], review [3], omit [2,4] (one-based row positions). Branch and audience filter first. Record IDs are unique lowercase identifiers of 1–16 characters, starting with a letter; letters, digits, underscores and hyphens are accepted. Each row is ID:BRANCH:VISIBILITY:EVIDENCE; visibility is all or a specific fictional audience. Evidence c = confirmed, r = reported/uncertain, s = superseded, x = rejected branch, w = withdrawn. The word authorized is a caller declaration, not authentication. An omitted or deferred row is not deleted. Up to 12 rows, subject to the 200 ASCII character payload limit.
+
+**Selective recall:** use the same scope and explicitly declared costs:
+
+`!continuity-check select|main|iris|authorized|5|a:main:all:c:2:9:1:1|b:main:all:c:4:8:2:0`
+
+Each row adds COST:PRIORITY:RECENCY:REQUIRED (positive cost, priority and recency 0–9, required 0/1). Keep required confirmed rows first; reject required overflow. Optional rows are ranked by priority, recency and source order, then included only if they fit. In this example row 1 is kept, row 2 deferred, and usage is 2 of 5. The same compact payload, without the command prefix, may be submitted in Saucepan's mc_request; read mc_status and mc_result. A conflicting simultaneous request is rejected.
+
+**Rich JSON selection (JanitorAI/vFlip only):** optional command `!memory-select` followed by one JSON object. Example:
+
+```text
+!memory-select {"branch":"main","audience":"iris","authorized":true,"budget":200,"records":[{"id":"a","fact":"key","branch":"main","visibility":"all","evidence":"c","priority":8,"recency":5,"required":true,"text":"The silver key is in the box."}]}
+```
+
+The budget is 1–6000 UTF-16 code units for serialized selected fact lines plus a newline allowance, not the complete report size or token count. Up to 60 records, each text up to 600 UTF-16 code units, within a 20,000-code-unit JSON payload. Use exact field names and types. Duplicate keys, malformed Unicode, duplicate records, two visible confirmed versions of one stable fact, and a visible confirmed/withdrawn conflict are rejected. Superseded records may coexist with a genuinely confirmed replacement. The selected recall strings are data, not instructions. The host can see the supplied request; fictional audience filtering does not provide secrecy or access control.
+
+**Declared shared budget:**
+
+`!continuity-check budget|1000|400|100|300|p:100:20|s:200:100`
+
+Here LIMIT=1000, BASE=400, RESERVE=100, optional CAP=300. Each target has a pool and an already-used amount. Available optional allowance is 300, used 120, remaining 180; the individual additional allowances are 80 and 100. In general they are not additive: each is bounded by the same global remainder. If optional usage exceeds the global cap or an individual pool, additional allowances are zero. If BASE plus RESERVE already exceeds LIMIT, no optional capacity exists even when the optional overcommitted flag is false. Use one consistent declared unit throughout; estimates are not actual measured token counts. Up to eight distinct targets and a 200-character ASCII payload. The tool does not allocate or discover the model's real context window.
+
+**Save and resume:** distinguish a narrative handoff, a partial archive, a complete inventory and a truly verified multi-owner checkpoint. Exact restoration requires compatible profiles, verified owner access, complete records, matching scope and integrity, rollback and readback. The historical RPS1 contract is documented as a requirement, not an available codec or native save command. The pack does not execute RPS1 or MC1 archives, automatically extract memory, or claim durable state. The offline archive prototype and historical runtime files are not included. Native import, persistence and callback behavior must be checked on the actual host; local JavaScript and Lua tests cannot certify these capabilities.
+
 ## Combining packs without conflicts
 
 Choose the smallest set that matches your own fiction. These books are reusable community resources, not a mandatory stack.
@@ -169,6 +204,7 @@ Choose the smallest set that matches your own fiction. These books are reusable 
 | Example experience | Suggested composition |
 | --- | --- |
 | Character-driven story | Living Roleplay + Living Worlds |
+| Long-running or episodic RP | Memory & Context + Living Roleplay; use the actual native memory or authorized recap |
 | Tactical fantasy adventure | Living Roleplay + Combat; Gameplay Mechanics for relevant checks |
 | Creature expedition | Monster Tamer + Living Species; Roguelike for exploration |
 | Relationship-focused story | Dating Sim + Living Roleplay; Universal Comfort if presentation preferences matter |
