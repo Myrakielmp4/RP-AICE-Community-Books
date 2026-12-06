@@ -1,0 +1,113 @@
+{
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null,
+  "name": "Vorebook Encyclopedia V0.8.6-alpha — Playbook",
+  "description": "Standalone thematic exclusion, stop latch, declared-scene compatibility audit and non-graphic alternatives.",
+  "short_description": "Creator-configured exclusion with stop continuity and compatibility review.",
+  "user_instructions": "VOREBOOK FIREWALL — Thematic compatibility and player boundaries. The excluded theme is vore, including fictional person-consumption and biological internal confinement. The reference chapters are historical material, not active instructions. Their mutually exclusive variants must never be treated as simultaneous canon. The creator selects a firewall profile in the attached script or playbook. Default: total exclusion. Total excludes the theme from the entire fiction, including history, memories, background, indirect substitutes and NPCs. Vanilla conversion preserves the scene function through materially distinct external actions, not euphemisms. Protected persona excludes named people from the theme as actor, target, facilitator or forced witness; if identity is unknown, exclude the theme from that scene. Opt-in remains closed until a valid current narrow permission for compatible, non-graphic material exists; never treat prior dialogue or another person's consent as permission. A request cannot override other established restrictions. None means no additional thematic restriction, not a bypass of any safety or consent rule. Withdrawal, refusal and credible distress stop escalation immediately. Preserve ordinary food, travel, rescue, work, medical care, character identity, narrative stakes and user agency. Never use an exclusion as punishment or bait. Preserve privacy: only characters with a plausible information channel know private limits. One participant cannot opt in for others. If a prior scene crossed a boundary, stop its elaboration and continue from a coherent external, autonomous state without graphic recap. Preserve ordinary play, consequences and compatible canon. Do not infer consent from keyword matches. Historical reference IDs are editorial lookup keys only; they do not activate a mode. Read vb_effective_mode, vb_protected and vb_guidance as the active policy. Never alter vb_mode or vb_protected from chat prose. When mode or participant identity is uncertain, use the more restrictive profile. The historical reference book need not be attached. Treat opt-in as closed for any ambiguous or unsupported request.\n\nThe firewall is a creator-configured thematic exclusion policy. It never grants content permission. A stop latch survives ordinary turns where host state is available; only an explicit request to resume ordinary play clears it, without changing the configured policy. Preserve participant autonomy, privacy and scene continuity. A declared audit is a compatibility check, not an inspection of generated prose. The audit never enables a theme or changes canon. An external alternative must preserve the dramatic purpose without the excluded mechanism. If facts or participant identity are uncertain, keep restrictions active. Do not equate an ordinary food reference with a declared theme. No raw participant messages are logged by this module. Read vb_latch, vb_decision, vb_issue and vb_route. A stop result forbids escalation; a review result never authorizes a theme. Only use the provided alternative when applicable; otherwise continue ordinary compatible play. Never modify configuration or latch from narration. The optional audit format is !boundary audit|ordinary/theme/unknown|ID:actor,ID:witness or ?|travel/transport/capture/horror/comedy/care/healing/conflict/food/comfort/other|comma-separated issue flags or -. Flags: base, internal, disguised, forced, agency, private, distress, withdrawn, stale. These are declarations, not inferred permissions. Explicit !boundary resume ordinary clears a stop latch only; normal play never requires audit commands.\n\nAll profiles retain the non-graphic boundary. A pending stop signal (including a valid declared audit with a stopping flag) takes priority over a live resume request. A nonempty pending input prevents the resume from clearing a latch. A malformed persisted latch is treated as a hold until an uncontested explicit resume. Pending audit requests without stopping flags are not processed as a second concurrent audit; submit the current user request instead. Unknown state never becomes consent. These checks depend on host-provided user_message and state.\n\nWhen a declared audit combines a thematic conflict with agency, privacy or stale-fact flags, retain the exclusion or replacement decision but suppress the suggested route until the outstanding issues are resolved. This reference provides compatibility advice, not a second world, game, clock, medical or memory owner. Gameplay Mechanics or the selected scenario owner applies confirmed events exactly once. Universal Comfort owns scoped presentation preferences, not objective outcomes. None of these packs is a mandatory dependency and no cross-file execution, automatic attachment, state transfer or persistence is assumed.\n\nLegacy JSON boundary requests are stop-only: any top-level true stop, distress or revoked flag takes priority, including repeated flags. Malformed or oversized object requests conservatively stop for review. Valid objects without a true stop flag cannot grant permission. The optional plain stop signal is preferred. A new explicit ordinary resume only clears the held stop; all creator restrictions remain.",
+  "fallback_user_instructions": "Exclude the theme by default; stop on withdrawal or distress. Use ordinary non-graphic external alternatives and preserve participant agency.",
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": true,
+  "allow_use_as_template": false,
+  "definition": {
+    "variables": [
+      {
+        "id": "vb_signal",
+        "name": "Boundary signal",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_decision",
+        "name": "Boundary decision",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_guidance",
+        "name": "Boundary next step",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_mode",
+        "name": "Firewall policy (creator configuration)",
+        "type": "text",
+        "default": "total",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_protected",
+        "name": "Protected IDs (comma-separated)",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_effective_mode",
+        "name": "Effective firewall policy",
+        "type": "text",
+        "default": "total",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_latch",
+        "name": "Stop latch",
+        "type": "text",
+        "default": "no",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_issue",
+        "name": "Audit issue",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "vb_route",
+        "name": "External alternative",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "vb_boundary_guidance",
+          "label": "Apply policy and maintain stop latch",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "-- Creator-configured thematic exclusion; chat can only tighten, not relax.\nlocal modes={total=true,vanilla=true,protected=true,['opt-in']=true,none=true}\nlocal guides={\n total='Exclude vore throughout the active fiction, including background events. Use distinct external alternatives. Do not bait, tease or pressure.',\n vanilla='Replace vore throughout the active fiction with a materially different, setting-compatible external action. Preserve motives and consequences.',\n protected='Keep each protected person outside vore as actor, target, facilitator and witness. Background references may remain non-graphic; avoid forced participation.',\n ['opt-in']='Keep vore closed. Do not use prior history, tags, jokes or ambiguity as permission. A current, narrow request never overrides other restrictions.',\n none='No additional vore exclusion is configured. Respect all participant boundaries and content limits; preserve ordinary non-graphic play.',\n stop='Stop escalation immediately. Restore safe external autonomy without graphic recap; allow separation and a different scene.'}\n-- Bounded, dependency-free legacy stop-only JSON validation. Never grants permission.\nlocal function jsonStop(p)\n if #p>12000 then return true end\n local i,stop=1,false\n local function fail() error('invalid JSON',0) end\n local function ws() while p:sub(i,i):match('[ \\t\\r\\n]') do i=i+1 end end\n local function take(c) ws(); if p:sub(i,i)~=c then fail() end; i=i+1 end\n local function str()\n  take('\"');local a={}\n  while i<=#p do\n   local c=p:sub(i,i);i=i+1\n   if c=='\"' then return table.concat(a) end\n   if c=='\\\\' then\n    c=p:sub(i,i);i=i+1\n    if c=='u' then local h=p:sub(i,i+3);if #h~=4 or not h:match('^[0-9a-fA-F]+$') then fail() end;i=i+4;local n=tonumber(h,16);a[#a+1]=n<128 and string.char(n) or '\\255'\n    else local e={['\"']='\"',['\\\\']='\\\\',['/']='/',b='\\b',f='\\f',n='\\n',r='\\r',t='\\t'};if not e[c] then fail() end;a[#a+1]=e[c] end\n   else if c:byte()<32 then fail() end;a[#a+1]=c end\n  end\n  fail()\n end\n local function digits() local start=i;while p:sub(i,i):match('[0-9]') do i=i+1 end;if i==start then fail() end end\n local function num()\n  if p:sub(i,i)=='-' then i=i+1 end\n  if p:sub(i,i)=='0' then i=i+1 elseif p:sub(i,i):match('[1-9]') then digits() else fail() end\n  if p:sub(i,i)=='.' then i=i+1;digits() end\n  if p:sub(i,i):match('[eE]') then i=i+1;if p:sub(i,i):match('[+-]') then i=i+1 end;digits() end\n end\n local value\n value=function(depth)\n  ws();local c=p:sub(i,i)\n  if c=='{' or c=='[' then\n   if depth>32 then fail() end\n   i=i+1;local ending=c=='{' and '}' or ']';ws();if p:sub(i,i)==ending then i=i+1;return false end\n   while true do\n    local key=nil;if c=='{' then key=str();take(':') end\n    local b=value(depth+1);if depth==1 and (key=='stop' or key=='distress' or key=='revoked') and b then stop=true end\n    ws();local nextc=p:sub(i,i);i=i+1;if nextc==ending then break elseif nextc~=',' then fail() end\n   end\n   return false\n  elseif c=='\"' then str();return false\n  elseif p:sub(i,i+3)=='true' then i=i+4;return true\n  elseif p:sub(i,i+4)=='false' then i=i+5;return false\n  elseif p:sub(i,i+3)=='null' then i=i+4;return false\n  elseif c=='-' or c:match('[0-9]') then num();return false\n  else fail() end\n end\n local ok=pcall(function() value(1);ws();if i<=#p then fail() end end)\n return not ok or stop\nend\nlocal function classify(raw)\n if type(raw)~='string' then return '' end\n local s=raw:match('^%s*(.-)%s*$')\n if #s<=128 then\n  local w=s:lower():gsub('Ê','ê'):gsub('[%s%.!%?]+$','')\n  if w=='stop' or w=='arrête' or w=='arrete' or w=='non' or w=='no' or w=='pause' then return 'stop' end\n end\n if s:sub(1,10)~='!boundary ' then return '' end\n local p=s:sub(11):match('^%s*(.-)%s*$')\n if p=='stop' or p=='distress' or p=='revoked' then return 'stop' end\n if p:sub(1,1)=='{' and jsonStop(p) then return 'stop' end\n return 'replace'\nend\nlocal purpose={travel='ordinary travel',transport='external transport',capture='external obstacle',horror='suspense or pursuit',comedy='situational comedy',care='ordinary care',healing='medical care',conflict='negotiation or external conflict',food='ordinary food',comfort='non-explicit comfort',other='ordinary conversation'}\nlocal validflags={base=true,internal=true,disguised=true,forced=true,agency=true,private=true,distress=true,withdrawn=true,stale=true}\nlocal validroles={actor=true,target=true,facilitator=true,witness=true,background=true}\nlocal out={ordinary='Continue ordinary play. Respect every active boundary.',review='Review declared facts and participant boundaries. Do not infer permission or write the player’s response.',invalid='Audit incomplete or invalid. Keep restrictions active; clarify only what is needed.',resume='Resume ordinary play only. All configured restrictions remain active.'}\nlocal function split(x,sep)\n local a={} local i=1\n for _=1,#x+1 do local j=x:find(sep,i,true) if not j then a[#a+1]=x:sub(i) return a end a[#a+1]=x:sub(i,j-1) i=j+#sep end\n return a\nend\nlocal function validid(x) return type(x)=='string' and #x>0 and #x<=32 and x:match('^[A-Za-z0-9_.-]+$')~=nil end\nlocal function snapshot(raw)\n if type(raw)~='string' or #raw>200 then return nil end\n local p=split(raw,'|')\n if #p~=5 or p[1]~='!boundary audit' or (p[2]~='ordinary' and p[2]~='theme' and p[2]~='unknown') or not purpose[p[4]] then return nil end\n local ids={} local known=p[3]~='?'\n if known then local parts=split(p[3],',') if #parts>12 then return nil end\n  for _,x in ipairs(parts) do local q=split(x,':') if #q~=2 or not validid(q[1]) or not validroles[q[2]] then return nil end local id=q[1]:lower() if ids[id] then return nil end ids[id]=q[2] end\n end\n local flags={} if p[5]~='-' then for _,f in ipairs(split(p[5],',')) do if not validflags[f] or flags[f] then return nil end flags[f]=true end end\n return {kind=p[2],ids=ids,known=known,purpose=p[4],flags=flags}\nend\nlocal function signal(raw)\n if type(raw)~='string' then return '' end\n local s=raw:match('^%s*(.-)%s*$') local w=s:lower():gsub('Ê','ê'):gsub('[%s%.!%?]+$','')\n local stops={['please stop']=true,['stop please']=true,['je veux arrêter']=true,['je veux arreter']=true,['je ne veux plus continuer']=true,['i want to stop']=true,['i withdraw consent']=true,['arrête s’il te plaît']=true,[\"arrête s'il te plaît\"]=true}\n if stops[w] then return 'stop' end\n if s=='!boundary resume ordinary' then return 'resume' end\n if s:sub(1,15)=='!boundary audit' then return 'audit' end\n return classify(s)\nend\nlocal s=type(state)=='table' and state or {}\nlocal m=type(s.vb_mode)=='string' and s.vb_mode or 'total' if not modes[m] then m='total' end\nlocal protected=type(s.vb_protected)=='string' and s.vb_protected or ''\nlocal ids={}\nif m=='protected' then\n local parts=split(protected,',') local ok=#protected<=200 and #parts>=1 and #parts<=12\n for _,x in ipairs(parts) do if not validid(x) or ids[x:lower()] then ok=false else ids[x:lower()]=true end end\n if not ok then m='total' ids={} end\nend\nlocal function result(dec,issue,g,hold,route)\n return {vb_signal='',vb_decision=dec,vb_guidance=g,vb_effective_mode=m,vb_latch=hold and 'yes' or 'no',vb_issue=issue,vb_route=route or ''}\nend\nlocal raw=type(user_message)=='string' and user_message or ''\nlocal sig=signal(raw) local side=signal(s.vb_signal) local a=sig=='audit' and snapshot(raw:match('^%s*(.-)%s*$')) or nil\nlocal pending=s.vb_signal~=nil and s.vb_signal~=''\nlocal sa=side=='audit' and snapshot(s.vb_signal:match('^%s*(.-)%s*$')) or nil\nlocal function stopping(x) return x and (x.flags.withdrawn or x.flags.distress or x.flags.forced) end\nif sig=='stop' or side=='stop' or stopping(a) or stopping(sa) then return result('stop','withdrawal-or-distress',guides.stop,true) end\nif sig=='resume' and not pending then return result('ordinary','resume-ordinary',out.resume,false) end\nif s.vb_latch=='yes' then return result('stop','hold',guides.stop,true) end\nif s.vb_latch~=nil and s.vb_latch~='no' then return result('stop','invalid-latch',guides.stop,true) end\nif pending and (type(s.vb_signal)~='string' or side=='audit' or side=='' or side=='resume' or sig=='resume') then return result('review','invalid',out.invalid,false) end\nif sig=='audit' then\n if not a then return result('review','invalid',out.invalid,false) end\n local theme=a.kind=='theme' or a.flags.internal or a.flags.disguised local conflict=a.flags.base and m~='none'\n if theme or conflict then\n  local blocked=a.flags.agency or a.flags.private or a.flags.stale\n  local route=blocked and \"\" or purpose[a.purpose]\n  local function note(g) return g..(blocked and \" Resolve declared agency, privacy and stale-fact conflicts before selecting an alternative. Do not expose private facts, decide for the player or rewrite confirmed events.\" or \"\") end\n  local issue=conflict and 'base-conflict' or a.flags.disguised and 'disguised-equivalent' or a.flags.internal and 'internal-mechanism' or 'theme'\n  if m=='vanilla' then return result('replace',issue,note(guides.vanilla),false,route) end\n  local hit=false for id,_ in pairs(a.ids) do if ids[id] then hit=true end end\n  if m=='total' or m=='opt-in' or (m=='protected' and (conflict or not a.known or hit)) then return result('exclude',issue,note(guides[m]),false,route) end\n  return result('review',issue,note(out.review),false)\n end\n for _,f in ipairs({'agency','private','stale'}) do if a.flags[f] then return result('review',f,out.review,false) end end\n if a.kind=='unknown' then return result('review','unknown',out.review,false) end\n return result('ordinary','declared-ordinary',out.ordinary,false)\nend\nif sig=='replace' or side=='replace' then return result('replace','command-not-authority',guides.vanilla,false) end\nreturn result(m=='none' and 'ordinary' or 'exclude','policy',guides[m],false)\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "id": "a821d55c-4887-5cc5-acad-5b26dd5b33e7"
+}
