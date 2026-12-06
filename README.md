@@ -31,10 +31,11 @@ Each directory contains the latest approved native files for that pack. Componen
 | [Living Worlds](books/Living%20Worlds/) | 0.3.3–0.3.5-alpha | 68 | Coherent worlds, institutions, infrastructure, causality and autonomous activity |
 | [Living Roleplay](books/Living%20Roleplay/) | 0.3.3-alpha | 53 | Narrative structure, character initiative, relationships, voice and language |
 | [Memory & Context](books/Memory%20%26%20Context/) | 0.2.5-alpha | 24 | Fictional continuity, evidence, selective recall, scoped handoffs and declared context budgets |
+| [Companion Care](books/Companion%20Care/) | 0.4.5-alpha | 52 | Individual welfare, recurring care, communication, independent bonds, supplies and training readiness |
 
-The public collection currently contains thirteen packs and eighty-seven native files. The Living Species public edition excludes private setting-specific material while keeping the remaining community entries and compatible calculations. The historical comprehensive species corpus has not been fully recovered; the current reference is not an exhaustive catalogue of all possible species.
+The public collection currently contains fourteen packs and ninety-four native files. The Living Species public edition excludes private setting-specific material while keeping the remaining community entries and compatible calculations. The historical comprehensive species corpus has not been fully recovered; the current reference is not an exhaustive catalogue of all possible species.
 
-**In development, not included in this release:** Companion Care and Vorebook Encyclopedia. These will be added only after their community versions have completed the release review.
+**In development, not included in this release:** Vorebook Encyclopedia. It will be added only after its community version has completed the release review.
 
 ## Quick start
 
@@ -85,7 +86,7 @@ The same concept is projected into the target's native format. Do not import a f
 
 You can also use the community books as reference material with a compatible online chat model or a locally hosted language model. You do not need RP-AICE Suite itself to read the exported text.
 
-- Select the relevant lorebook entries rather than sending all eighty-seven files to the model. JSON metadata describes platform retrieval; it is not itself a useful story instruction.
+- Select the relevant lorebook entries rather than sending all ninety-four files to the model. JSON metadata describes platform retrieval; it is not itself a useful story instruction.
 - In the JanitorAI projection, the entry's `content` is the primary instruction text. In Saucepan, use the relevant `content` entries' `text`; in World Info use the relevant entry `content`. Preserve the title, limitations, relevant canon and activation context.
 - Place the selected rules in the instruction/context or knowledge surface of your chosen frontend. Supply the actual character/world definition separately.
 - A plain LLM chat cannot execute a host-specific JS or Lua file just because the file was pasted into the prompt. Run code only in an explicitly compatible runtime. Where execution or memory is absent, use narrative rules and manually confirmed results; never invent persistence, a hidden ledger or a successful restore.
@@ -197,6 +198,46 @@ Here LIMIT=1000, BASE=400, RESERVE=100, optional CAP=300. Each target has a pool
 
 **Save and resume:** distinguish a narrative handoff, a partial archive, a complete inventory and a truly verified multi-owner checkpoint. Exact restoration requires compatible profiles, verified owner access, complete records, matching scope and integrity, rollback and readback. The historical RPS1 contract is documented as a requirement, not an available codec or native save command. The pack does not execute RPS1 or MC1 archives, automatically extract memory, or claim durable state. The offline archive prototype and historical runtime files are not included. Native import, persistence and callback behavior must be checked on the actual host; local JavaScript and Lua tests cannot certify these capabilities.
 
+### Companion Care
+
+A setting-neutral companion-care reference for recurring companions, residents, travel partners and creatures. Its 52 semantic entries cover personhood and humane welfare, distinct body plans, habitat, food, hygiene, fictional health and recovery, enrichment, communication, instincts, public logistics, independent relationships, recruitment, roster roles, training, transformation, shared households, missed routines and caregiver handoffs. It is not a setting, a veterinary guide or a universal stat system. Apply only relevant entries to the established individual. Care does not imply ownership, romance, obedience or permission. Preserve the player's decisions and the companion's independent goals.
+
+**Installation:** JanitorAI uses the lorebook and optional standalone JS calculator. vFlip uses the combined lorebook and embedded Script entry; do not attach a second copy of the calculator. Saucepan uses the lorebook and optional native-shaped Playbook, not the JavaScript. SillyTavern and AICharacterCards use the semantic lorebook alone; the manual formulas work in ordinary conversation, but text-only calculation is not deterministic. For local or hosted general-purpose LLMs use selected semantic entries and the supplied fictional facts, not the full collection or platform-specific metadata. Tipsy and Rin are not current supported exports for this pack.
+
+**State ownership:** Living Species supplies established biology, Living Worlds supplies institutions and local rules, Physical Dynamics supplies physical condition and resource constraints, Universal Comfort supplies relevant comfort mechanics, Living Roleplay supplies individual reactions, and Memory & Context supplies evidence and continuity. Monster Tamer (if selected) owns its actual roster, accepted training and care outcomes; otherwise use the established scenario or gameplay owner. The calculator only derives plans from caller-supplied data. It does not update inventory, health, skills, time, relationships or roster; it does not verify identities, the accuracy of inputs or actual units. Record only confirmed occurrences, once. Never count a proposed meal, training attempt, rest or transfer as completed merely because a plan exists.
+
+**Group supply planning (optional):**
+
+```text
+!companion-plan group|30|5|3|rations/day|a:2|b:3
+```
+
+Fields: STOCK, PERIODS, RESERVE, UNIT_PER_PERIOD, then one to five ID:RATE rows. Counts are integers 0–1,000,000 (periods and rates at least 1), with a 200-byte compact payload limit. Unit labels are 1–32 ASCII characters beginning with a letter or digit; the remainder can contain letters, digits, underscore, dot, space, slash or hyphen. IDs are distinct, case-sensitive, 1–12 ASCII characters starting with a letter or digit; subsequent characters may include dot, underscore or hyphen. The reserved identifiers constructor and prototype are rejected. Use a single compatible stock pool, period and unit, constant rates and stable established identities. Do not spell the same identity two ways. Different rates over time, different resources or incompatible diets need separate plans.
+
+Let Q be the sum of rates, A = max(0, stock − reserve), and D the declared number of periods. Required = Q × D; shortage = max(0, required − A); surplus = max(0, A − required); full periods = floor(A/Q); reserve shortfall = max(0, reserve − stock). The example returns required=25, shortage=0, surplus=2, full_periods=5, reserve_shortfall=0. A shortfall is not an allocation or an instruction to neglect an individual. There is no automatic delivery, consumption or reserve release.
+
+The supported narrow natural-language form is: `Plan supplies: 30 rations in stock, 5 rations per day for 5 days.` It derives a single-row plan with no reserve. This is a fixed optional phrase, not general natural-language parsing. Normal roleplay does not require either syntax.
+
+**Training readiness (optional):**
+
+```text
+!companion-plan practice|4|3|8|mastered|ready|no|unknown|2
+```
+
+Fields: SUCCESSES, RELIABLE_AT, MASTERED_AT, ESTABLISHED_STAGE, CONDITION, WILLINGNESS, ENERGY, COST. The established stage is unknown/practicing/reliable/mastered; condition is ready/injured/blocked/unknown (injured means an established blocking injury for this particular activity); willingness is yes/no/unknown. Counts and costs are nonnegative integers up to 1,000,000; known thresholds are positive and reliable_at must be smaller than mastered_at if both are known. Any of the five numeric slots can be the literal lowercase unknown. Use one declared fictional energy unit. Eligibility requires all three training counts/thresholds. Readiness is independently blocked by a known refusal, known blocking condition or confirmed insufficient energy; otherwise missing information gives unknown readiness. Here eligibility is reliable, established is mastered and readiness is blocked. Prior mastery does not disappear because of refusal or a low current count. No eligibility report awards a skill, no readiness report consumes energy, and no training threshold creates agreement.
+
+**Legacy individual JSON (JanitorAI/vFlip):**
+
+```text
+!companion-plan {"companion":"Example","resource":"rations/day","stock":12,"per_period":3,"periods":5,"skill":"recall","successes":4,"reliable_at":3,"mastered_at":8,"established":"practicing"}
+```
+
+The example requires 15 units, has a shortage of 3 and covers 4 complete periods; reliability is eligible while the established stage remains practicing. Supply and training are calculated independently when the companion identity and their respective fields are valid. JSON packet including prefix is limited to 2048 UTF-8 bytes; duplicate object keys and malformed Unicode are rejected. Labels companion/resource/skill are limited to 100/80/80 bytes, with nonblank text. Use established="" for an unknown legacy stage, not a fabricated stage or zero. Missing or invalid individual fields do not produce a valid result for that calculation. No use for medication, toxicity or real survival estimates.
+
+**Saucepan:** configure the Playbook's manual fields (companion, resource, stock, per_period, periods, skill, successes, reliable_at, mastered_at, established) only from established data. Defaults -1 for numerical unknowns and empty strings for unspecified text are not zero. The manual results are supply_plan and training_plan. Submit the compact payload in cc_request (with or without the prefix), or use the supported current user-message form if the host provides it. Read cc_plan; the pending request is cleared after processing. Conflicting simultaneous requests, including malformed explicit natural requests or a non-text pending request, produce a conflict rather than silently selecting one. A non-text pending request alone is invalid. The independent manual outputs remain snapshot calculations, not proof of freshness. The Playbook does not parse legacy JSON and does not infer values or attach lorebooks automatically.
+
+**Limitations:** the JS calculator validates known latest user provenance, rejects ambiguous or contradictory input and refreshes only its recognized JanitorAI managed report. vFlip returns prior state unchanged. Local Node and Lua 5.4 tests validate arithmetic, malformed inputs, unknowns, cleanup and projection consistency; actual hosted imports, Lua variant, callbacks, retrieval and model behavior are not certified. The vFlip budget of 1,200 tokens is declared, not measured. No universal care score, automatic turn-based decay, technical checkpoint restoration, hidden cross-file bridge or medical dose model is provided.
+
 ## Combining packs without conflicts
 
 Choose the smallest set that matches your own fiction. These books are reusable community resources, not a mandatory stack.
@@ -205,6 +246,7 @@ Choose the smallest set that matches your own fiction. These books are reusable 
 | --- | --- |
 | Character-driven story | Living Roleplay + Living Worlds |
 | Long-running or episodic RP | Memory & Context + Living Roleplay; use the actual native memory or authorized recap |
+| Creature care or shared household | Companion Care + Living Species; add Monster Tamer only when its roster and gameplay rules are needed |
 | Tactical fantasy adventure | Living Roleplay + Combat; Gameplay Mechanics for relevant checks |
 | Creature expedition | Monster Tamer + Living Species; Roguelike for exploration |
 | Relationship-focused story | Dating Sim + Living Roleplay; Universal Comfort if presentation preferences matter |

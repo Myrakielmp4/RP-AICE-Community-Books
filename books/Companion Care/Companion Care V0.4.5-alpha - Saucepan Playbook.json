@@ -1,0 +1,166 @@
+{
+  "name": "Companion Care V0.4.5-alpha — Playbook",
+  "description": "Read-only planning for individual care, group stock and practice readiness.",
+  "short_description": "Fictional supply planning and training eligibility for one established companion.",
+  "user_instructions": "Keep ordinary play natural. Only established fictional stock, needs, qualifying successes, thresholds, condition and willingness enter the calculator. Legacy manual fields remain supported. For a group use !companion-plan group|30|5|3|rations/day|a:2|b:3; or set cc_request. For readiness use !companion-plan practice|4|3|8|practicing|ready|yes|10|2. The derived result never spends resources, awards skill or changes relationships. Use the existing owner for confirmed outcomes. Malformed explicit Plan supplies: requests are rejected; if cc_request is pending, the malformed current request conflicts and both inputs are discarded. Legacy manual fields remain independent supplied snapshots, not evidence that their values are still current. No script writes stock, care state, skill, consent or roster. Compact practice accepts explicit lowercase unknown in successes, reliable_at, mastered_at, energy and cost. Eligibility remains unknown if a required count/threshold is unknown; known threshold order must be valid. A known refusal, blocking condition or confirmed insufficient energy blocks even when another input is unknown. Otherwise incomplete readiness is unknown. Never update stage, spend resources or infer a missing value. A present non-text cc_request is invalid, or conflicts with an explicit current compact/natural request; clear the pending input without calculating either compact plan. Legacy manual fields remain independent supplied snapshots.",
+  "fallback_user_instructions": "Never create a duplicate roster or stock ledger. Do not infer a rate, condition, readiness or agreement; ordinary dialogue remains available.",
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition": {
+    "variables": [
+      {
+        "id": "companion",
+        "name": "Established companion identity",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "resource",
+        "name": "Fictional resource unit and period",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "stock",
+        "name": "Usable stock (unknown -1)",
+        "hide_from_status": true,
+        "type": "number",
+        "default": -1,
+        "min": -1,
+        "max": 1000000,
+        "integer": true
+      },
+      {
+        "id": "per_period",
+        "name": "Required units per period (unknown -1)",
+        "hide_from_status": true,
+        "type": "number",
+        "default": -1,
+        "min": -1,
+        "max": 1000000,
+        "integer": true
+      },
+      {
+        "id": "periods",
+        "name": "Planned periods (unknown -1)",
+        "hide_from_status": true,
+        "type": "number",
+        "default": -1,
+        "min": -1,
+        "max": 1000000,
+        "integer": true
+      },
+      {
+        "id": "supply_plan",
+        "name": "Calculated supply plan",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "skill",
+        "name": "Training skill and qualifying rule",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "successes",
+        "name": "Confirmed qualifying successes (unknown -1)",
+        "hide_from_status": true,
+        "type": "number",
+        "default": -1,
+        "min": -1,
+        "max": 1000000,
+        "integer": true
+      },
+      {
+        "id": "reliable_at",
+        "name": "Reliability threshold (unknown -1)",
+        "hide_from_status": true,
+        "type": "number",
+        "default": -1,
+        "min": -1,
+        "max": 1000000,
+        "integer": true
+      },
+      {
+        "id": "mastered_at",
+        "name": "Mastery threshold (unknown -1)",
+        "hide_from_status": true,
+        "type": "number",
+        "default": -1,
+        "min": -1,
+        "max": 1000000,
+        "integer": true
+      },
+      {
+        "id": "established",
+        "name": "Established skill stage (blank unknown)",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "training_plan",
+        "name": "Calculated training eligibility",
+        "hide_from_status": true,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "cc_request",
+        "name": "Optional compact planning request",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "cc_plan",
+        "name": "Derived group or practice plan",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "cc_derive",
+          "label": "Calculate plans from confirmed state",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "local function legacy()\n-- Derived planning only; confirmed state is supplied by the creator, not inferred from chat.\nlocal out = {supply_plan = \"\", training_plan = \"\"}\nif type(state) ~= \"table\" then return out end\nlocal function text_ok(v, maxlen)\n    return type(v) == \"string\" and #v <= maxlen and v:find(\"%S\") ~= nil\nend\nlocal function count_ok(v, minimum)\n    return type(v) == \"number\" and v >= minimum and v <= 1000000 and v == math.floor(v)\nend\nif not text_ok(state.companion, 100) then return out end\nif text_ok(state.resource, 80) and count_ok(state.stock, 0) and count_ok(state.per_period, 1) and count_ok(state.periods, 1) then\n    local required = state.per_period * state.periods\n    local remaining = state.stock - required\n    local balance = \"exact coverage\"\n    if remaining < 0 then balance = \"shortage \" .. string.format(\"%.0f\", -remaining)\n    elseif remaining > 0 then balance = \"surplus \" .. string.format(\"%.0f\", remaining) end\n    out.supply_plan = string.format(\"Required %.0f; %s; full periods %.0f.\", required, balance, math.floor(state.stock / state.per_period))\nend\nlocal prior = state.established\nif text_ok(state.skill, 80) and count_ok(state.successes, 0) and count_ok(state.reliable_at, 1) and count_ok(state.mastered_at, 1) and state.reliable_at < state.mastered_at and (prior == \"\" or prior == \"practicing\" or prior == \"reliable\" or prior == \"mastered\") then\n    local eligible = \"neither threshold\"\n    if state.successes >= state.mastered_at then eligible = \"mastered\"\n    elseif state.successes >= state.reliable_at then eligible = \"reliable\" end\n    out.training_plan = \"Eligible: \" .. eligible .. \"; established: \" .. (prior == \"\" and \"unknown\" or prior) .. \". No automatic stage change.\"\nend\nreturn out\n\nend\nlocal function integer(s,min)\n if type(s)~=\"string\" or #s>7 or (s~=\"0\" and not s:match(\"^[1-9]%d*$\")) then return nil end\n local n=tonumber(s);if n>=min and n<=1000000 then return n end\nend\nlocal function compact(raw)\n if type(raw)~=\"string\" or #raw>200 or raw:find(\"%c\") then return nil end\n local t={};for s in (raw..\"|\"):gmatch(\"(.-)|\") do t[#t+1]=s end\n if t[1]==\"group\" then\n  if #t<6 or #t>10 or #t[5]>32 or not t[5]:match(\"^[A-Za-z0-9][A-Za-z0-9_. /%-]*$\") then return nil end\n  local stock,periods,reserve=integer(t[2],0),integer(t[3],1),integer(t[4],0);if not(stock and periods and reserve) then return nil end\n  local seen,rate={},0\n  for i=6,#t do local id,v=t[i]:match(\"^([^:]+):([^:]+)$\");local q=integer(v,1);if not id or #id>12 or not id:match(\"^[A-Za-z0-9][A-Za-z0-9_.%-]*$\") or id==\"constructor\" or id==\"prototype\" or not q or seen[id] then return nil end;seen[id]=true;rate=rate+q end\n  local available=math.max(0,stock-reserve);local required=rate*periods\n  return string.format(\"required=%.0f; shortage=%.0f; surplus=%.0f; full_periods=%.0f; reserve_shortfall=%.0f\",required,math.max(0,required-available),math.max(0,available-required),math.floor(available/rate),math.max(0,reserve-stock))\n end\n if t[1]==\"practice\" and #t==9 then\n  local function amount(v,min) if v==\"unknown\" then return \"unknown\" end return integer(v,min) end\n  local s,r,m,e,c=amount(t[2],0),amount(t[3],1),amount(t[4],1),amount(t[8],0),amount(t[9],0)\n  local stage,condition,willing=t[5],t[6],t[7]\n  if not(s and r and m and e and c) or (r~=\"unknown\" and m~=\"unknown\" and r>=m) or not ({unknown=true,practicing=true,reliable=true,mastered=true})[stage] or not ({ready=true,injured=true,blocked=true,unknown=true})[condition] or not ({yes=true,no=true,unknown=true})[willing] then return nil end\n  local eligible=(s==\"unknown\" or r==\"unknown\" or m==\"unknown\") and \"unknown\" or s>=m and \"mastered\" or s>=r and \"reliable\" or \"neither\";local readiness=\"ready\"\n  if willing==\"no\" or condition==\"injured\" or condition==\"blocked\" or (e~=\"unknown\" and c~=\"unknown\" and e<c) then readiness=\"blocked\" elseif willing==\"unknown\" or condition==\"unknown\" or e==\"unknown\" or c==\"unknown\" then readiness=\"unknown\" end\n  return \"eligible=\"..eligible..\"; established=\"..stage..\"; readiness=\"..readiness..\"; no_state_change\"\n end\nend\nlocal function natural(msg)\n if type(msg)~=\"string\" or #msg>200 or msg:find(\"[\\r\\n]\") then return nil end\n local a,u,b,v,c=msg:match(\"^ *[Pp]lan supplies: *(%d+) ([A-Za-z]+) in stock, *(%d+) ([A-Za-z]+) per day for (%d+) days[%.!]? *$\")\n if not a or #a>7 or #b>7 or #c>7 or #u>20 or u~=v then return nil end\n return \"group|\"..a..\"|\"..c..\"|0|\"..u..\"/day|a:\"..b\nend\nlocal out=legacy();local old=nil;if type(state)==\"table\" then old=state.cc_request end;local msg=type(user_message)==\"string\" and user_message or \"\";local raw=natural(msg)\nif msg:sub(1,16)==\"!companion-plan \" then raw=msg:sub(17) end\nlocal malformed=raw==nil and msg:match(\"^ *[Pp]lan supplies:\")~=nil\nif old~=nil and type(old)~=\"string\" then\n out.cc_request=\"\";out.cc_plan=(raw~=nil or malformed) and \"conflicting_requests\" or \"invalid_request\";return out\nend\nif malformed then\n out.cc_request=\"\";out.cc_plan=(type(old)==\"string\" and old~=\"\") and \"conflicting_requests\" or \"invalid_request\";return out\nend\nif type(old)==\"string\" and old~=\"\" then\n if old:sub(1,16)==\"!companion-plan \" then old=old:sub(17) end\n if raw and raw~=old then out.cc_plan=\"conflicting_requests\";out.cc_request=\"\";return out end\n raw=old\nend\nout.cc_request=\"\";out.cc_plan=raw and (compact(raw) or \"invalid_request\") or \"\"\nreturn out\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": false,
+  "allow_use_as_template": true,
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null,
+  "id": "9e37464a-c0bf-5798-9cd2-ba262645b872"
+}
